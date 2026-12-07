@@ -45,6 +45,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
       "toggleDefeatedGroup": torgeternityCombatTracker.#onToggleDefeatedGroup,
       "pingCombatantGroup": torgeternityCombatTracker.#onPingCombatantGroup,
       "toggleWaitingGroup": torgeternityCombatTracker.#onToggleWaitingGroup,
+      "openDSR": torgeternityCombatTracker.#onOpenDSR,
     }
   }
 
@@ -593,5 +594,10 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     }
     if (group)
       combatants.map(combatant => combatant.update({ group }));
+  }
+
+  static #onOpenDSR(event, button) {
+    const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
+    if (dsr) dsr.parent.sheet.render({ force: true, pageId: dsr.id });
   }
 }
