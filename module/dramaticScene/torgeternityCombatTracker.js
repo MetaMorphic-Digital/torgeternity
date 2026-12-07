@@ -52,8 +52,9 @@ export default class torgeternityCombatTracker extends foundry.applications.side
 
   _onChangeInput(event) {
     const input = event.target;
-    if (!input.classList.contains('groupName')) return super._onChangeInput(event);
-    return this._onChangeGroupName(event);
+    if (input.classList.contains('groupName')) return this._onChangeGroupName(event);
+    if (input.classList.contains('dsrRemainingRounds')) return this._onChangeDsrRemainingRounds(event);
+    return super._onChangeInput(event);
   }
 
   async _prepareCombatContext(context, options) {
@@ -628,9 +629,14 @@ export default class torgeternityCombatTracker extends foundry.applications.side
   }
 
   static #onOpenDSR(event, button) {
+    if (event.srcElement.tagName === 'INPUT') return;
     const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
     if (dsr && dsr.visible)
       dsr.parent.sheet.render({ force: true, pageId: dsr.id });
     event.preventDefault();
+  }
+
+  _onChangeDsrRemainingRounds(event) {
+    this.viewed.dsrRemainingRounds = Number.fromString(event.target.value) ?? 0;
   }
 }

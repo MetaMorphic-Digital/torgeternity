@@ -309,6 +309,9 @@ export default class TorgCombat extends Combat {
       { updateAll: true });
     this.setCardsPlayable(true);
     this.unsetFlag('torgeternity', FATIGUED_FACTION_FLAG);
+    if (this.dsr)
+      this.dsrRemainingRounds = this.dsrRemainingRounds - 1;
+
     return super.nextRound();
   }
 
@@ -621,7 +624,11 @@ export default class TorgCombat extends Combat {
         }).outerHTML,
       }))?.dsr;
     }
-    if (page) return this.setFlag('torgeternity', 'dsr', page);
+    if (page)
+      return this.update({
+        'flags.torgeternity.dsr': page,
+        'flags.torgeternity.dsrRemainingRounds': fromUuidSync(page, { strict: false })?.system.numberRounds ?? 0
+      });
   }
 
   async clearDsr() {
@@ -636,6 +643,13 @@ export default class TorgCombat extends Combat {
     });
     if (proceed)
       return this.unsetFlag('torgeternity', 'dsr');
+  }
+
+  set dsrRemainingRounds(value) {
+    this.setFlag('torgeternity', 'dsrRemainingRounds', Number.fromString(value));
+  }
+  get dsrRemainingRounds() {
+    return this.getFlag('torgeternity', 'dsrRemainingRounds') ?? 0;
   }
 }
 

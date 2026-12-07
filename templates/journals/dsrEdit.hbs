@@ -3,6 +3,10 @@
   <div class="summary flexcol">
     <!--{{formGroup systemFields.identifier value=dsr.identifier}}
     {{formGroup systemFields.currentStep value=dsr.currentStep}}-->
+    <div class="numberRounds flexrow">
+      {{localize 'torgeternity.sheetLabels.dsr.numberRounds'}}:&nbsp;
+      {{formInput systemFields.numberRounds value=dsr.numberRounds}}
+    </div>
     {{formInput systemFields.description value=dsr.description enriched=dsr.enrichedDescription toggled=true}}
   </div>
 

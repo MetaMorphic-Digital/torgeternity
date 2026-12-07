@@ -2225,6 +2225,10 @@ form.application.torgeternity.theme-dark {
   .standard-form,
   .journal-page-content {
 
+    .numberRounds {
+      font-weight: bold;
+    }
+
     fieldset {
       border: 4px groove white;
       margin-top: 10px;
@@ -3070,6 +3074,14 @@ nav#controls,
 
   nav button {
     color: white;
+  }
+
+  input.dsrRemainingRounds {
+    color: var(--color-light-3);
+    margin-left: 2em;
+    width: 3em;
+    flex: 0;
+    text-align: center;
   }
 
   nav.combat-controls {

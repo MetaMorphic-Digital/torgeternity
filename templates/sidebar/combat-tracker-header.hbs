@@ -167,6 +167,11 @@
   {{#if dsr}}
     <fieldset class="dsr" data-action="openDSR">
       <legend>DSR</legend>
+      <div class="flexrow">
+        {{localize 'torgeternity.sheetLabels.dsr.remainingRounds'}}:
+        {{numberInput combat.dsrRemainingRounds name='flags.torgeternity.dsrRemainingRounds' class="dsrRemainingRounds" step=1}}
+        <div></div>
+      </div>
       <p {{#if showDsrDetail}}data-tooltip-html='{{{localize dsr.system.description}}}' {{/if}}>{{dsr.name}}</p>
       {{#if dsrStep.description}}
         <p {{#if showDsrDetail}}data-tooltip-html='{{{dsrStep.description}}}' {{/if}}>- {{dsrStep.title}}</p>

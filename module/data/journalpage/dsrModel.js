@@ -17,6 +17,7 @@ export class DsrModel extends foundry.abstract.TypeDataModel {
       identifier: new fields.StringField(),
       description: new fields.HTMLField(),
       currentStep: new fields.StringField(),
+      numberRounds: new fields.NumberField({ initial: 5, integer: true, required: true, nullable: false }),
       stepA: stepField(),
       stepB: stepField(),
       stepC: stepField(),
