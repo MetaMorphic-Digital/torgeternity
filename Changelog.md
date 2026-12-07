@@ -1,6 +1,6 @@
 # TORG Eternity Changelog
 
-## NEXT
+## 14.8.0 - Dramatic Scene Resolution
 ### New Feature: **Dramatic Scene Resolution**
 - **Journals** A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
 - **Combat Tracker**
