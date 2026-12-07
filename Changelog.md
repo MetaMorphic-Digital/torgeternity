@@ -2,12 +2,13 @@
 
 ## NEXT
 ### New Feature: DSR Journal Pages
-- A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
-- The three-dot menu in the Combat Tracker, allows you to pick one of the DSR journal pages to use for the current Encounter.
+- **Journals** A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
+- **Combat Tracker**
+  - The three-dot context menu in the Combat Tracker allows you to pick a DSR journal page to use for the current Encounter.
   - The title of the DSR and the name of the current step are displayed in the combat tracker.
-    - A GM can hover over the displayed titles to see the description of the overall DSR or the specific step.
+    - A GM can hover over the displayed titles to see the description of the overall DSR and the current step.
   - The relevant skill buttons are displayed in the combat tracker's DSR section to help players attempt the skill check.
-  - Clicking anywhere in the DSR box of the combat tracker will open the journal entry showing the full DSR.
+  - Clicking anywhere in the DSR box of the combat tracker will open the journal entry showing the full DSR (if the user has at least OBSERVER ownership on the containing journal).
   - Dragging a DSR journal page onto the top part of the Combat Tracker will assign that DSR for the current Encounter/Combat.
   - Remaining Rounds is displayed in the Combat Tracker:
     - It is initialized to the DSR "max rounds" when the journal page is added to the combat tracker.
