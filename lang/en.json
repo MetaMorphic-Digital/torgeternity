@@ -31,6 +31,9 @@
       "drama": "Drama",
       "cosm": "Cosm"
     },
+    "JournalEntryPage": {
+      "dsr": "DSR"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Replace Zone Axioms",
       "torgApplyEffect": "Apply Active Effects (Torg)"
@@ -1121,6 +1124,21 @@
       "details": "Details",
       "difficulty": "Difficulty",
       "dn": "DN",
+      "dsr": {
+        "selectDsr": "Select DSR",
+        "removeDsr": "Remove DSR",
+        "confirmRemove": "Really remove DSR '{name}'?",
+        "confirmReplace": "Really replace DSR '{from}' with '{to}?",
+        "confirmReplaceTitle": "Really replace DSR",
+        "noDSR": "No DSR pages available in any world journals",
+        "numberRounds": "Max. rounds to achieve the DSR",
+        "remainingRounds": "Remaining Rounds",
+        "failure": "Failure",
+        "outcomes": "Outcomes",
+        "success": "Success",
+        "test1": "Skill/Attribute Test",
+        "test2": "Alt. Test"
+      },
       "earned": "Earned",
       "editableTooltip": "expand the threat sheet to display editable fields",
       "effect": "Effect",

@@ -1,0 +1,42 @@
+<div>
+  {{#if title.show}}
+    <header class="journal-page-header">
+      <h{{ title.level }}>{{ name }}</h{{ title.level }}>
+    </header>
+  {{/if}}
+
+  <div class="journal-page-content">
+    <!--<h4>Current Step: {{dsr.currentStep}}</h4>-->
+    <p class="numberRounds">{{localize 'torgeternity.sheetLabels.dsr.numberRounds'}}: {{dsr.numberRounds}}</p>
+    {{{dsr.description}}}
+
+    {{#*inline "dsrStep" step label}}
+      <fieldset class="dsrStep">
+        <legend class="stepNumber">{{localize 'torgeternity.tokens.step'}} {{label}}</legend>
+        <h2>{{step.title}}</h2>
+        <div class="description">{{{step.description}}}</div>
+        {{#if step.test1dn}}
+          <p class="test test1">{{{step.test1check}}}</p>
+        {{/if}}
+        {{#if step.test2dn}}
+          <p class="test test2">{{{step.test2check}}}</p>
+        {{/if}}
+      </fieldset>
+    {{/inline}}
+
+    {{> dsrStep step=dsr.stepA label="A"}}
+    {{> dsrStep step=dsr.stepB label="B"}}
+    {{> dsrStep step=dsr.stepC label="C"}}
+    {{> dsrStep step=dsr.stepD label="D"}}
+
+    {{#if editable }}
+      <fieldset class="outcomes">
+        <legend>{{localize "torgeternity.sheetLabels.dsr.outcomes"}}</legend>
+        <h2 class="success header">{{localize "torgeternity.sheetLabels.dsr.success"}}</h2>
+        <div class="success">{{{dsr.enrichedSuccess}}}</div>
+        <h2 class="failure header">{{localize "torgeternity.sheetLabels.dsr.failure"}}</h2>
+        <div class="failure">{{{dsr.enrichedFailure}}}</div>
+      </fieldset>
+    {{/if}}
+  </div>
+</div>

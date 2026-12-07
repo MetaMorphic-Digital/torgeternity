@@ -1,0 +1,49 @@
+<section>
+  {{!-- DSR Summary --}}
+  <div class="summary flexcol">
+    <!--{{formGroup systemFields.identifier value=dsr.identifier}}
+    {{formGroup systemFields.currentStep value=dsr.currentStep}}-->
+    <div class="numberRounds flexrow">
+      {{localize 'torgeternity.sheetLabels.dsr.numberRounds'}}:&nbsp;
+      {{formInput systemFields.numberRounds value=dsr.numberRounds}}
+      <div></div>
+    </div>
+    {{formInput systemFields.description value=dsr.description enriched=dsr.enrichedDescription toggled=true}}
+  </div>
+
+  {{!-- DSR Steps --}}
+  {{#*inline "dsrStep" schema step label}}
+    <fieldset class="dsrStep flexcol">
+      <legend class="stepNumber">{{localize 'torgeternity.tokens.step'}} {{label}}</legend>
+      {{formInput schema.title value=step.title}}
+      {{formInput schema.description value=step.description enriched=step.enrichedDescription toggled=true}}
+      <div class="test edit">
+        <div></div>
+        <p class="label">{{localize 'torgeternity.sheetLabels.dsr.test1'}}</p>
+        {{formInput schema.test1skill value=step.test1skill localize=true classes="skill"}}
+        <p class="dnLabel">{{localize 'torgeternity.sheetLabels.dn'}}:</p>
+        {{formInput schema.test1dn value=step.test1dn classes="dn"}}
+        <div></div>
+        <div></div>
+        <p class="label">{{localize 'torgeternity.sheetLabels.dsr.test2'}}</p>
+        {{formInput schema.test2skill value=step.test2skill localize=true classes="skill"}}
+        <p class="dnLabel">{{localize 'torgeternity.sheetLabels.dn'}}:</p>
+        {{formInput schema.test2dn value=step.test2dn classes="dn"}}
+        <div></div>
+      </div>
+    </fieldset>
+  {{/inline}}
+
+  {{> dsrStep schema=systemFields.stepA.fields step=dsr.stepA label="A"}}
+  {{> dsrStep schema=systemFields.stepB.fields step=dsr.stepB label="B"}}
+  {{> dsrStep schema=systemFields.stepC.fields step=dsr.stepC label="C"}}
+  {{> dsrStep schema=systemFields.stepD.fields step=dsr.stepD label="D"}}
+
+  <fieldset class="outcomes flexcol">
+    <legend>{{localize "torgeternity.sheetLabels.dsr.outcomes"}}</legend>
+    <h2 class="success header">{{localize "torgeternity.sheetLabels.dsr.success"}}</h2>
+    {{formInput systemFields.success value=dsr.success enriched=dsr.enrichedSuccess toggled=true classes="success"}}
+    <h2 class="failure header">{{localize "torgeternity.sheetLabels.dsr.failure"}}</h2>
+    {{formInput systemFields.failure value=dsr.failure enriched=dsr.enrichedFailure toggled=true classes="failure"}}
+  </fieldset>
+</section>

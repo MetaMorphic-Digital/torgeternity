@@ -37,6 +37,9 @@
       "drama": "Drama",
       "cosm": "Cosmos"
     },
+    "JournalEntryPage": {
+      "dsr": "RDH"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Reemplazar axiomas de zona",
       "torgApplyEffect": "Aplicar efectos activos (Torg)"
@@ -1127,6 +1130,21 @@
       "details": "Detalles",
       "difficulty": "Dificultad",
       "dn": "ND",
+      "dsr": {
+        "selectDsr": "Activar RDH",
+        "removeDsr": "Eliminar RDH",
+        "confirmRemove": "¿Eliminar realmente la RDH '{name}'?",
+        "confirmReplace": "¿Cambiar realmente RDH '{from}' por '{to}?",
+        "confirmReplaceTitle": "¿Reemplazar realmente RDH?",
+        "noDSR": "No hay páginas de RDH disponibles en ningún diario del mundo",
+        "numberRounds": "Máximo número de rondas para completar la RDH",
+        "remainingRounds": "Rondas restantes",
+        "failure": "Fracaso",
+        "outcomes": "Resultados",
+        "success": "Éxito",
+        "test1": "Prueba de habilidad/atributo",
+        "test2": "Prueba alt."
+      },
       "earned": "ganados",
       "editableTooltip": "Expande la hoja de amenaza para mostrar los campos editables",
       "effect": "Efecto",

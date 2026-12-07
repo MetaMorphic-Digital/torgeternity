@@ -57,8 +57,11 @@ import { initHandlebarsHelpers } from './hb-helpers.js';
 import { initHotbarMacros } from './hotbar-macros.js';
 import { rollBonusDie } from './torgchecks.js';
 import { HandsManager } from './cards/handsmanager.js';
+import { DsrModel } from './data/journalpage/dsrModel.js';
+import { TorgeternityDsrSheet } from './sheets/torgeternityDsrSheet.js';
 
 const { DialogV2 } = foundry.applications.api;
+const { DocumentSheetConfig } = foundry.applications.apps;
 
 Hooks.once('init', async function () {
   console.log('Torg Eternity | Initializing Torg Eternity System');
@@ -117,7 +120,7 @@ Hooks.once('init', async function () {
 
   // ----scenes
   // CONFIG.Scene.sheetClass = torgeternitySceneConfig;
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Scene, 'torgeternity', torgeternitySceneConfig, {
+  DocumentSheetConfig.registerSheet(Scene, 'torgeternity', torgeternitySceneConfig, {
     label: 'Torg Eternity Scene Config',
     makeDefault: true,
   });
@@ -134,10 +137,19 @@ Hooks.once('init', async function () {
   CONFIG.Cards.documentClass = torgeternityCards;
   CONFIG.cardTypes = CONFIG.torgeternity.cardTypes;
 
+  // ---DSR
+  CONFIG.JournalEntryPage.dataModels.dsr = DsrModel;
+  CONFIG.JournalEntryPage.typeIcons.dsr = 'fa-solid fa-globe';
+  DocumentSheetConfig.registerSheet(JournalEntryPage, 'torgeternity', TorgeternityDsrSheet, {
+    types: ['dsr'],
+    makeDefault: true,
+  });
+
   ui.macroHub = new MacroHub();
   ui.GMScreen = new GMScreen();
   ui.handsViewer = new HandsManager();
   ui.deckSettings = new DeckSettingMenu();
+
 
   // all settings after config
   registerTorgSettings();
@@ -153,28 +165,28 @@ Hooks.once('init', async function () {
   });
 
   // ---register cards
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityPlayerHand, {
+  DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityPlayerHand, {
     label: 'Torg Eternity Player Hand',
     types: ['hand'],
     makeDefault: true,
   });
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityPile, {
+  DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityPile, {
     label: 'Torg Eternity Pile',
     types: ['pile'],
     makeDefault: true,
   });
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityDeck, {
+  DocumentSheetConfig.registerSheet(Cards, 'torgeternity', torgeternityDeck, {
     label: 'Torg Eternity Deck',
     types: ['deck'],
     makeDefault: true,
   });
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(Card, 'torgeternity', torgeternityCardConfig, {
+  DocumentSheetConfig.registerSheet(Card, 'torgeternity', torgeternityCardConfig, {
     label: 'Torg Eternity Card Sheet',
     types: ['destiny', 'drama', 'cosm'],
     makeDefault: true,
   });
-  foundry.applications.apps.DocumentSheetConfig.unregisterSheet(foundry.documents.ActiveEffect, "core", foundry.applications.sheets.ActiveEffectConfig);
-  foundry.applications.apps.DocumentSheetConfig.registerSheet(ActiveEffect, 'torgeternity', TorgActiveEffectConfig, {
+  DocumentSheetConfig.unregisterSheet(foundry.documents.ActiveEffect, "core", foundry.applications.sheets.ActiveEffectConfig);
+  DocumentSheetConfig.registerSheet(ActiveEffect, 'torgeternity', TorgActiveEffectConfig, {
     label: 'Torg Eternity Active Effect Sheet',
     makeDefault: true,
   });

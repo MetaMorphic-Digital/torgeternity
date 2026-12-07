@@ -37,6 +37,9 @@
       "drama": "Drama",
       "cosm": "Cosm"
     },
+    "JournalEntryPage": {
+      "dsr": "DPA"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Ersetze Zonen-Axiome",
       "torgApplyEffect": "Aktive Effekt (Torg) anwenden"
@@ -1127,6 +1130,21 @@
       "details": "Details",
       "difficulty": "Schwierigkeit",
       "dn": "MW",
+      "dsr": {
+        "selectDsr": "DPA wählen",
+        "removeDsr": "DPA entfernen",
+        "confirmRemove": "DPA '{name}' tatsächlich entfernen?",
+        "confirmReplace": "DPA '{from}' tatsächlich gegen '{to} tauschen?",
+        "confirmReplaceTitle": "DPA tatsächlich tauschen",
+        "noDSR": "Keine DPA Seiten in irgendeinem Welt verfügbar",
+        "numberRounds": "Max. Runden um DPA abzuschließen",
+        "remainingRounds": "Verbleibende Runden",
+        "failure": "Fehlschlag",
+        "outcomes": "Ergebnis",
+        "success": "Erfolg",
+        "test1": "Fertigkeiten-/Attributsprobe",
+        "test2": "Alt. Probe"
+      },
       "earned": "erhalten",
       "editableTooltip": "Vergrößere den Charakterbogen, um editierbare Werte anzuzeigen",
       "effect": "Modif.",

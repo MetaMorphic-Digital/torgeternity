@@ -1893,6 +1893,11 @@ dialog.torgeternity:not(.actor, .item) .window-content,
         height: 100%
       }
 
+      div.left,
+      div.right {
+        pointer-events: none;
+      }
+
       .image-container {
         position: static;
 
@@ -1900,6 +1905,10 @@ dialog.torgeternity:not(.actor, .item) .window-content,
           top: 2.5%;
           right: 3%;
           bottom: auto;
+        }
+
+        img {
+          pointer-events: auto;
         }
       }
 
@@ -2165,8 +2174,8 @@ form.application.torgeternity.theme-dark {
   }
 }
 
-.journal-sheet .window-content input[type="text"],
-.journal-sheet .window-content select {
+.journal-sheet:not(.dsr) .window-content input[type="text"],
+.journal-sheet:not(.dsr) .window-content select {
   width: 100%;
   text-align: center;
   border: none;
@@ -2209,6 +2218,71 @@ form.application.torgeternity.theme-dark {
 }
 
 /*END OF JOURNAL CONTENT EDITING*/
+
+.journal-sheet.dsr,
+.journal-entry-page.dsr {
+
+  .standard-form,
+  .journal-page-content {
+
+    .numberRounds {
+      font-weight: bold;
+      margin: 1em;
+
+      input {
+        flex: 0;
+        width: 4em;
+        text-align: center;
+        margin-left: 1em;
+        height: 100%;
+      }
+    }
+
+    fieldset {
+      border: 4px groove white;
+      margin-top: 10px;
+      border-radius: 20px;
+
+      legend {
+        border: 2px black solid;
+        border-radius: 5px;
+        text-transform: uppercase;
+        font-weight: bold;
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .dsrStep {
+      .test {
+        text-align: center;
+        text-indent: 0px;
+
+        &.edit {
+          display: grid;
+          grid-template-columns: 1fr 2fr 3fr 1fr 2fr 1fr;
+        }
+
+        .dn {
+          width: 3em;
+          text-align: center;
+        }
+
+        .dnLabel {
+          margin-left: 20px;
+          text-align: center;
+        }
+
+        .label {
+          text-wrap: nowrap;
+        }
+      }
+    }
+
+    prose-mirror.editor {
+      padding: 0%;
+    }
+  }
+}
 
 /*Begin of ProseMirror Editoring Style 2022-08-27 by Algor*/
 
@@ -3009,6 +3083,14 @@ nav#controls,
 
   nav button {
     color: white;
+  }
+
+  input.dsrRemainingRounds {
+    color: var(--color-light-3);
+    margin-left: 2em;
+    width: 3em;
+    flex: 0;
+    text-align: center;
   }
 
   nav.combat-controls {

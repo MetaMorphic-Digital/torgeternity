@@ -40,6 +40,9 @@
       "drama": "Action",
       "cosm": "Cosm"
     },
+    "JournalEntryPage": {
+      "dsr": "RDT"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Remplacer les Axioms de la zone",
       "torgApplyEffect": "Appliquer les Effets (Torg)"
@@ -1131,6 +1134,21 @@
       "details": "Détails",
       "difficulty": "Difficulté",
       "dn": "ND",
+      "dsr": {
+        "selectDsr": "Choisir RDT",
+        "removeDsr": "Supprimer RDT",
+        "confirmRemove": "Confirmer la suppression du RDT '{name}'?",
+        "confirmReplace": "Confirmer le remplacement du RDT '{from}' par '{to}?",
+        "confirmReplaceTitle": "Confirmer la modification de RDT",
+        "numberRounds": "Limite en tour pour réussir le RDT",
+        "remainingRounds": "Tours restants",
+        "noDSR": "Aucune page de RDT disponible dans les journaux",
+        "failure": "Échec",
+        "outcomes": "Résultats",
+        "success": "Succès",
+        "test1": "Test de Compétence/Attribut",
+        "test2": "Autre Test"
+      },
       "earned": "Total",
       "editableTooltip": "Agrandissez la fiche pour faire apparaître les champs éditables",
       "effect": "Effet",

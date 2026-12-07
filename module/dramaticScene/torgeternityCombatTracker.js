@@ -2,6 +2,7 @@ import TorgCombatant from './torgeternityCombatant.js';
 /**
  *
  */
+const { enrichHTML } = foundry.applications.ux.TextEditor;
 
 export default class torgeternityCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
 
@@ -44,14 +45,16 @@ export default class torgeternityCombatTracker extends foundry.applications.side
       "toggleDefeatedGroup": torgeternityCombatTracker.#onToggleDefeatedGroup,
       "pingCombatantGroup": torgeternityCombatTracker.#onPingCombatantGroup,
       "toggleWaitingGroup": torgeternityCombatTracker.#onToggleWaitingGroup,
+      "openDSR": torgeternityCombatTracker.#onOpenDSR,
     }
   }
 
 
   _onChangeInput(event) {
     const input = event.target;
-    if (!input.classList.contains('groupName')) return super._onChangeInput(event);
-    return this._onChangeGroupName(event);
+    if (input.classList.contains('groupName')) return this._onChangeGroupName(event);
+    if (input.classList.contains('dsrRemainingRounds')) return this._onChangeDsrRemainingRounds(event);
+    return super._onChangeInput(event);
   }
 
   async _prepareCombatContext(context, options) {
@@ -68,6 +71,11 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     context.approvedActions = combat?.approvedActionsText;
     context.dsrLine = combat?.dsrText;
     context.dramaRule = await foundry.applications.ux.TextEditor.enrichHTML(combat?.dramaRule);
+    context.dsr = combat?.dsr && fromUuidSync(combat.dsr, { strict: false });
+    context.dsrStep = context.dsr && context.dsr.system[`step${combat.getFlag('torgeternity', 'dsrStage')}`];
+    context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`);
+    context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`);
+    context.showDsrDetail = game.user.isGM;
 
     context.approved = {};
     if (combat)
@@ -179,6 +187,35 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     return context;
   }
 
+  async _onRender(context, options) {
+    new foundry.applications.ux.DragDrop.implementation({
+      dropSelector: "header",
+      callbacks: {
+        drop: this._onDrop.bind(this)
+      }
+    }).bind(this.element);
+  }
+
+  async _onDrop(event) {
+    const data = foundry.applications.ux.TextEditor.getDragEventData(event);
+    // Ignore everything except a DSR journal page
+    if (data.type !== 'JournalEntryPage')
+      return console.debug('Ignoring drop of non-JournalEntryPage document')
+    if (this.viewed.dsr === data.uuid) return console.debug('Ignoring drop of existing DSR');
+    const page = fromUuidSync(data.uuid, { strict: false });
+    if (page.type !== 'dsr')
+      return console.debug('Ignoring drop of non-DSR journal page')
+    // If a DSR is already selected, confirm that replacement is desired
+    if (this.viewed.dsr && !await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'torgeternity.sheetLabels.dsr.confirmReplaceTitle' },
+      content: _loc('torgeternity.sheetLabels.dsr.confirmReplace', { from: fromUuidSync(this.viewed.dsr).name, to: page.name }),
+      rejectClose: false,
+      modal: true
+    }))
+      return console.debug('User rejected changing the DSR');
+    this.viewed.selectDsr(data.uuid);
+  }
+
   /**
    * Add an option to Shuffle the Drama Deck
    */
@@ -187,6 +224,16 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     const options = super._getCombatContextOptions().filter(
       opt => opt.name !== 'COMBAT.InitiativeReset');
     options.unshift({
+      label: "torgeternity.sheetLabels.dsr.selectDsr",
+      icon: '<i class="fa-solid fa-signs-post"></i>',
+      visible: () => game.user.isGM && !!this.viewed && !this.viewed.dsr,
+      onClick: () => this.viewed.selectDsr()
+    }, {
+      label: "torgeternity.sheetLabels.dsr.removeDsr",
+      icon: '<i class="fa-solid fa-signs-post"></i>',
+      visible: () => game.user.isGM && !!this.viewed && this.viewed.dsr,
+      onClick: () => this.viewed.clearDsr()
+    }, {
       label: "torgeternity.dramaCard.replaceDrama",
       icon: '<i class="fa-solid fa-rotate-right"></i>',
       visible: () => game.user.isGM && !!this.viewed,
@@ -577,5 +624,17 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     }
     if (group)
       combatants.map(combatant => combatant.update({ group }));
+  }
+
+  static #onOpenDSR(event, button) {
+    if (event.srcElement.tagName === 'INPUT') return;
+    const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
+    if (dsr && dsr.visible)
+      dsr.parent.sheet.render({ force: true, pageId: dsr.id });
+    event.preventDefault();
+  }
+
+  _onChangeDsrRemainingRounds(event) {
+    this.viewed.dsrRemainingRounds = Number.fromString(event.target.value);
   }
 }

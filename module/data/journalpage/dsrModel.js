@@ -1,0 +1,29 @@
+const fields = foundry.data.fields;
+
+function stepField() {
+  return new fields.SchemaField({
+    title: new fields.StringField(),
+    description: new fields.HTMLField(),
+    test1skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills }),
+    test1dn: new fields.NumberField({ integer: true }),
+    test2skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills }),
+    test2dn: new fields.NumberField({ integer: true }),
+  });
+}
+
+export class DsrModel extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      identifier: new fields.StringField(),
+      description: new fields.HTMLField(),
+      currentStep: new fields.StringField(),
+      numberRounds: new fields.NumberField({ initial: 5, integer: true, required: true, nullable: false }),
+      stepA: stepField(),
+      stepB: stepField(),
+      stepC: stepField(),
+      stepD: stepField(),
+      success: new fields.HTMLField(),
+      failure: new fields.HTMLField(),
+    }
+  }
+}

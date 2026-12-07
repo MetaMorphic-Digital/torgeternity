@@ -97,7 +97,7 @@ body#tinymce.mce-content-body {
   background-color: #ffffff7a;
 }
 
-.sheet.journal-entry {
+.sheet.journal-sheet {
 
   .journal-entry-content {
     background-image: url(../images/journal-background.webp);
@@ -105,7 +105,8 @@ body#tinymce.mce-content-body {
     padding: 3% 4%;
   }
 
-  .journal-entry-page {
+  .journal-entry-page,
+  .standard-form {
     font-family: Palatino;
     background-color: rgba(255, 247, 247, 0.25);
     /*background-image: url(../images/box-bckg.webp);
@@ -147,7 +148,8 @@ body#tinymce.mce-content-body {
     }
   }
 
-  .journal-entry-page {
+  .journal-entry-page,
+  .standard-form {
 
     p {
       text-align: justify;
