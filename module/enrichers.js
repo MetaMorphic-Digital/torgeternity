@@ -90,6 +90,7 @@ const interactionAttacks = ['unarmed', 'intimidation', 'maneuver', 'taunt', 'kic
  * @param {Event} event 
  */
 function _onClickInlineCheck(event) {
+  event.stopPropagation();
   // Firstly check for clicking on the "post to chat" button
   if (event.target.dataset.original) {
     return ChatMessage.implementation.create({ content: event.target.dataset.original })
@@ -237,6 +238,7 @@ function InlineConditionEnricher(match, options) {
  * @param {Event} event 
  */
 async function _onClickInlineCondition(event) {
+  event.stopPropagation();
   const target = event.target.closest('a.torg-inline-condition');
   // Firstly check for clicking on the "post to chat" button
   if (event.target.dataset.original) {
@@ -361,6 +363,7 @@ function InlineBuffEnricher(match, options) {
  * @param {Event} event 
  */
 async function _onClickInlineBuff(event) {
+  event.stopPropagation();
   const target = event.target.closest('a.torg-inline-buff');
   // Firstly check for clicking on the "post to chat" button
   if (event.target.dataset.original) {
@@ -488,6 +491,7 @@ function InlineDamageEnricher(match, options) {
 
 
 async function _onClickInlineDamage(event) {
+  event.stopPropagation();
   const target = event.target.closest('a.torg-inline-damage');
   const dataset = event.target.dataset;
   sanitizeNumbers(dataset);
