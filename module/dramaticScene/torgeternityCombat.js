@@ -596,6 +596,42 @@ export default class TorgCombat extends Combat {
       content
     })
   }
+
+  get dsr() {
+    return this.getFlag('torgeternity', 'dsr');
+  }
+
+  async selectDsr() {
+    // Prompt for the user to pick a Journal Entry Page DSR
+    const options = [];
+    for (const journal of game.journal) {
+      for (const page of journal.pages) {
+        if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
+      }
+    }
+    if (!options.length)
+      return ui.notifications.info('No DSR pages available in any world journals');
+
+    const choice = await foundry.applications.api.DialogV2.input({
+      window: { title: 'torgeternity.dsr.ChooseDSR' },
+      content: foundry.applications.fields.createSelectInput({
+        name: 'dsr',
+        options
+      }).outerHTML,
+    })
+    if (choice) this.setFlag('torgeternity', 'dsr', choice.dsr);
+  }
+
+  async clearDsr() {
+    const proceed = await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'torgeternity.sheetLabels.dsr.confirmRemoveTitle' },
+      content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: fromUuidSync(this.dsr).name }),
+      rejectClose: false,
+      modal: true
+    });
+    if (proceed)
+      return this.unsetFlag('torgeternity', 'dsr');
+  }
 }
 
 

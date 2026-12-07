@@ -2,6 +2,7 @@ import TorgCombatant from './torgeternityCombatant.js';
 /**
  *
  */
+const { enrichHTML } = foundry.applications.ux.TextEditor;
 
 export default class torgeternityCombatTracker extends foundry.applications.sidebar.tabs.CombatTracker {
 
@@ -68,6 +69,11 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     context.approvedActions = combat?.approvedActionsText;
     context.dsrLine = combat?.dsrText;
     context.dramaRule = await foundry.applications.ux.TextEditor.enrichHTML(combat?.dramaRule);
+    context.dsr = combat.dsr && fromUuidSync(combat.dsr, { strict: false });
+    context.dsrStep = context.dsr && context.dsr.system[`step${combat.getFlag('torgeternity', 'dsrStage')}`];
+    // Set `rollData` flag on enrichers to avoid the "post to chat" button appearing
+    context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`, { rollData: true });
+    context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`, { rollData: true });
 
     context.approved = {};
     if (combat)
@@ -187,6 +193,16 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     const options = super._getCombatContextOptions().filter(
       opt => opt.name !== 'COMBAT.InitiativeReset');
     options.unshift({
+      label: "torgeternity.sheetLabels.dsr.selectDsr",
+      icon: '<i class="fa-solid fa-signs-post"></i>',
+      visible: () => game.user.isGM && !!this.viewed && !this.viewed.dsr,
+      onClick: () => this.viewed.selectDsr()
+    }, {
+      label: "torgeternity.sheetLabels.dsr.removeDsr",
+      icon: '<i class="fa-solid fa-signs-post"></i>',
+      visible: () => game.user.isGM && !!this.viewed && this.viewed.dsr,
+      onClick: () => this.viewed.clearDsr()
+    }, {
       label: "torgeternity.dramaCard.replaceDrama",
       icon: '<i class="fa-solid fa-rotate-right"></i>',
       visible: () => game.user.isGM && !!this.viewed,

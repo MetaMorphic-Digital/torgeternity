@@ -164,4 +164,19 @@
       <p>{{localize 'torgeternity.dramaCard.rule'}}: {{{dramaRule}}}</p>
     </div>
   {{/if}}
+  {{#if dsr}}
+    <fieldset class="dsr">
+      <legend>DSR</legend>
+      <p data-tooltip-html='{{{localize dsr.system.description}}}'>{{dsr.name}}</p>
+      {{#if dsrStep.description}}
+        <p data-tooltip-html='{{{dsrStep.description}}}'>- {{dsrStep.title}}</p>
+      {{/if}}
+      {{#if dsrTest1}}
+        <p>{{{dsrTest1}}}</p>
+      {{/if}}
+      {{#if dsrTest2}}
+        <p>{{{dsrTest2}}}</p>
+      {{/if}}
+    </fieldset>
+  {{/if}}
 </header>

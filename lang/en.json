@@ -1125,6 +1125,10 @@
       "difficulty": "Difficulty",
       "dn": "DN",
       "dsr": {
+        "selectDsr": "Set DSR",
+        "removeDsr": "Remove DSR",
+        "confirmRemove": "Really remove DSR '{name}'",
+        "confirmRemoveTitle": "Removing DSR",
         "failure": "Failure",
         "outcomes": "Outcomes",
         "success": "Success",
