@@ -637,6 +637,6 @@ export default class torgeternityCombatTracker extends foundry.applications.side
   }
 
   _onChangeDsrRemainingRounds(event) {
-    this.viewed.dsrRemainingRounds = Number.fromString(event.target.value) ?? 0;
+    this.viewed.dsrRemainingRounds = Number.fromString(event.target.value);
   }
 }

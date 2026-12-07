@@ -646,7 +646,10 @@ export default class TorgCombat extends Combat {
   }
 
   set dsrRemainingRounds(value) {
-    this.setFlag('torgeternity', 'dsrRemainingRounds', Number.fromString(value));
+    // Ensure we only store a valid number
+    value = Number.fromString(value);
+    if (Number.isNaN(value)) return;
+    this.setFlag('torgeternity', 'dsrRemainingRounds', value);
   }
   get dsrRemainingRounds() {
     return this.getFlag('torgeternity', 'dsrRemainingRounds') ?? 0;
