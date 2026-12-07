@@ -5,7 +5,7 @@
 - A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
 - The three-dot menu in the Combat Tracker, allows you to pick one of the DSR journal pages to use for the current Encounter.
   - The title of the DSR and the name of the current step are displayed in the combat tracker.
-    - Hover over the displayed title to see the description of the overall DSR or the specific step.
+    - A GM can hover over the displayed titles to see the description of the overall DSR or the specific step.
   - The relevant skill buttons are displayed in the combat tracker's DSR section to help players attempt the skill check.
   - Clicking anywhere in the DSR box of the combat tracker will open the journal entry showing the full DSR.
 ### Improvements

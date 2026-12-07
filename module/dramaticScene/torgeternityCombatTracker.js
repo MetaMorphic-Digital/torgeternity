@@ -75,6 +75,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     // Set `rollData` flag on enrichers to avoid the "post to chat" button appearing
     context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`, { rollData: true });
     context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`, { rollData: true });
+    context.isGM = game.user.isGM;
 
     context.approved = {};
     if (combat)
