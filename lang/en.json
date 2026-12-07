@@ -1127,8 +1127,11 @@
       "dsr": {
         "selectDsr": "Set DSR",
         "removeDsr": "Remove DSR",
-        "confirmRemove": "Really remove DSR '{name}'",
+        "confirmRemove": "Really remove DSR '{name}'?",
         "confirmRemoveTitle": "Removing DSR",
+        "confirmReplace": "Really replace DSR '{from}' with '{to}?",
+        "confirmReplaceTitle": "Really replace DSR",
+        "noDSR": "No DSR pages available in any world journals",
         "failure": "Failure",
         "outcomes": "Outcomes",
         "success": "Success",

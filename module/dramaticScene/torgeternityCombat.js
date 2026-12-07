@@ -601,28 +601,33 @@ export default class TorgCombat extends Combat {
     return this.getFlag('torgeternity', 'dsr');
   }
 
-  async selectDsr() {
-    // Prompt for the user to pick a Journal Entry Page DSR
-    const options = [];
-    for (const journal of game.journal) {
-      for (const page of journal.pages) {
-        if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
+  async selectDsr(page) {
+    if (!page) {
+      // Prompt for the user to pick a Journal Entry Page DSR
+      const options = [];
+      for (const journal of game.journal) {
+        for (const page of journal.pages) {
+          if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
+        }
       }
-    }
-    if (!options.length)
-      return ui.notifications.info('No DSR pages available in any world journals');
+      if (!options.length)
+        return ui.notifications.info(_loc('torgeternity.sheetLabels.dsr.noDSR'));
 
-    const choice = await foundry.applications.api.DialogV2.input({
-      window: { title: 'torgeternity.dsr.ChooseDSR' },
-      content: foundry.applications.fields.createSelectInput({
-        name: 'dsr',
-        options
-      }).outerHTML,
-    })
-    if (choice) this.setFlag('torgeternity', 'dsr', choice.dsr);
+      page = (await foundry.applications.api.DialogV2.input({
+        window: { title: 'torgeternity.dsr.ChooseDSR' },
+        content: foundry.applications.fields.createSelectInput({
+          name: 'dsr',
+          options
+        }).outerHTML,
+      }))?.dsr;
+    }
+    if (page) return this.setFlag('torgeternity', 'dsr', page);
   }
 
   async clearDsr() {
+    const dsr = fromUuidSync(this.dsr, { strict: false });
+    //Maybe the UUID is no longer valid
+    if (!dsr) return this.unsetFlag('torgeternity', 'dsr');
     const proceed = await foundry.applications.api.DialogV2.confirm({
       window: { title: 'torgeternity.sheetLabels.dsr.confirmRemoveTitle' },
       content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: fromUuidSync(this.dsr).name }),

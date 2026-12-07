@@ -167,9 +167,9 @@
   {{#if dsr}}
     <fieldset class="dsr" data-action="openDSR">
       <legend>DSR</legend>
-      <p {{#if isGM}}data-tooltip-html='{{{localize dsr.system.description}}}' {{/if}}>{{dsr.name}}</p>
+      <p {{#if showDsrDetail}}data-tooltip-html='{{{localize dsr.system.description}}}' {{/if}}>{{dsr.name}}</p>
       {{#if dsrStep.description}}
-        <p {{#if isGM}}data-tooltip-html='{{{dsrStep.description}}}' {{/if}}>- {{dsrStep.title}}</p>
+        <p {{#if showDsrDetail}}data-tooltip-html='{{{dsrStep.description}}}' {{/if}}>- {{dsrStep.title}}</p>
       {{/if}}
       {{#if dsrTest1}}
         <p>{{{dsrTest1}}}</p>

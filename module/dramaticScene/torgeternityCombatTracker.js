@@ -72,10 +72,9 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     context.dramaRule = await foundry.applications.ux.TextEditor.enrichHTML(combat?.dramaRule);
     context.dsr = combat.dsr && fromUuidSync(combat.dsr, { strict: false });
     context.dsrStep = context.dsr && context.dsr.system[`step${combat.getFlag('torgeternity', 'dsrStage')}`];
-    // Set `rollData` flag on enrichers to avoid the "post to chat" button appearing
-    context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`, { rollData: true });
-    context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`, { rollData: true });
-    context.isGM = game.user.isGM;
+    context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`);
+    context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`);
+    context.showDsrDetail = game.user.isGM;
 
     context.approved = {};
     if (combat)
@@ -185,6 +184,37 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     if (combatant.turnTaken) css.push(' turnDone');
     context.css = css.join(" ");
     return context;
+  }
+
+  async _onRender(context, options) {
+    new foundry.applications.ux.DragDrop.implementation({
+      //dragSelector: "div.cardList:not(.offline) ol.cards > li",
+      dropSelector: "header",
+      callbacks: {
+        //dragstart: this._onDragStart.bind(this),
+        drop: this._onDrop.bind(this)
+      }
+    }).bind(this.element);
+  }
+
+  async _onDrop(event) {
+    const data = foundry.applications.ux.TextEditor.getDragEventData(event);
+    // Ignore everything except a DSR journal page
+    if (data.type !== 'JournalEntryPage')
+      return console.debug('Ignoring drop of non-JournalEntryPage document')
+    if (this.viewed.dsr === data.uuid) return console.debug('Ignoring drop of existing DSR');
+    const page = fromUuidSync(data.uuid, { strict: false });
+    if (page.type !== 'dsr')
+      return console.debug('Ignoring drop of non-DSR journal page')
+    // If a DSR is already selected, confirm that replacement is desired
+    if (this.viewed.dsr && !await foundry.applications.api.DialogV2.confirm({
+      window: { title: 'torgeternity.dsr.confirmReplaceTitle' },
+      content: _loc('torgeternity.sheetLabels.dsr.confirmReplace', { from: fromUuidSync(this.viewed.dsr).name, to: page.name }),
+      rejectClose: false,
+      modal: true
+    }))
+      return console.debug('User rejected changing the DSR');
+    this.viewed.selectDsr(data.uuid);
   }
 
   /**
@@ -600,5 +630,6 @@ export default class torgeternityCombatTracker extends foundry.applications.side
   static #onOpenDSR(event, button) {
     const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
     if (dsr) dsr.parent.sheet.render({ force: true, pageId: dsr.id });
+    event.preventDefault();
   }
 }
