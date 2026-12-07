@@ -629,7 +629,8 @@ export default class torgeternityCombatTracker extends foundry.applications.side
 
   static #onOpenDSR(event, button) {
     const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
-    if (dsr) dsr.parent.sheet.render({ force: true, pageId: dsr.id });
+    if (dsr && dsr.getUserLevel() >= CONST.DOCUMENT_OWNERSHIP_LEVELS.OBSERVER)
+      dsr.parent.sheet.render({ force: true, pageId: dsr.id });
     event.preventDefault();
   }
 }
