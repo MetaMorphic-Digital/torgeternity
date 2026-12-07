@@ -71,7 +71,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     context.approvedActions = combat?.approvedActionsText;
     context.dsrLine = combat?.dsrText;
     context.dramaRule = await foundry.applications.ux.TextEditor.enrichHTML(combat?.dramaRule);
-    context.dsr = combat.dsr && fromUuidSync(combat.dsr, { strict: false });
+    context.dsr = combat?.dsr && fromUuidSync(combat.dsr, { strict: false });
     context.dsrStep = context.dsr && context.dsr.system[`step${combat.getFlag('torgeternity', 'dsrStage')}`];
     context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`);
     context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`);
@@ -189,10 +189,8 @@ export default class torgeternityCombatTracker extends foundry.applications.side
 
   async _onRender(context, options) {
     new foundry.applications.ux.DragDrop.implementation({
-      //dragSelector: "div.cardList:not(.offline) ol.cards > li",
       dropSelector: "header",
       callbacks: {
-        //dragstart: this._onDragStart.bind(this),
         drop: this._onDrop.bind(this)
       }
     }).bind(this.element);
