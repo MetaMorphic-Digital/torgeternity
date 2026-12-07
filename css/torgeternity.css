@@ -2227,6 +2227,15 @@ form.application.torgeternity.theme-dark {
 
     .numberRounds {
       font-weight: bold;
+      margin: 1em;
+
+      input {
+        flex: 0;
+        width: 4em;
+        text-align: center;
+        margin-left: 1em;
+        height: 100%;
+      }
     }
 
     fieldset {

@@ -209,7 +209,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
       return console.debug('Ignoring drop of non-DSR journal page')
     // If a DSR is already selected, confirm that replacement is desired
     if (this.viewed.dsr && !await foundry.applications.api.DialogV2.confirm({
-      window: { title: 'torgeternity.dsr.confirmReplaceTitle' },
+      window: { title: 'torgeternity.sheetLabels.dsr.confirmReplaceTitle' },
       content: _loc('torgeternity.sheetLabels.dsr.confirmReplace', { from: fromUuidSync(this.viewed.dsr).name, to: page.name }),
       rejectClose: false,
       modal: true
