@@ -40,6 +40,9 @@
       "drama": "Action",
       "cosm": "Cosm"
     },
+    "JournalEntryPage": {
+      "dsr": "DSR"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Remplacer les Axioms de la zone",
       "torgApplyEffect": "Appliquer les Effets (Torg)"
@@ -1131,6 +1134,21 @@
       "details": "Détails",
       "difficulty": "Difficulté",
       "dn": "ND",
+      "dsr": {
+        "selectDsr": "Select DSR",
+        "removeDsr": "Remove DSR",
+        "confirmRemove": "Really remove DSR '{name}'?",
+        "confirmReplace": "Really replace DSR '{from}' with '{to}?",
+        "confirmReplaceTitle": "Really replace DSR",
+        "noDSR": "No DSR pages available in any world journals",
+        "numberRounds": "Max. rounds to achieve the DSR",
+        "remainingRounds": "Remaining Rounds",
+        "failure": "Failure",
+        "outcomes": "Outcomes",
+        "success": "Success",
+        "test1": "Skill/Attribute Test",
+        "test2": "Alt. Test"
+      },
       "earned": "Total",
       "editableTooltip": "Agrandissez la fiche pour faire apparaître les champs éditables",
       "effect": "Effet",
