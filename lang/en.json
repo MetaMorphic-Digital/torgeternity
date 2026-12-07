@@ -1125,10 +1125,9 @@
       "difficulty": "Difficulty",
       "dn": "DN",
       "dsr": {
-        "selectDsr": "Set DSR",
+        "selectDsr": "Select DSR",
         "removeDsr": "Remove DSR",
         "confirmRemove": "Really remove DSR '{name}'?",
-        "confirmRemoveTitle": "Removing DSR",
         "confirmReplace": "Really replace DSR '{from}' with '{to}?",
         "confirmReplaceTitle": "Really replace DSR",
         "noDSR": "No DSR pages available in any world journals",

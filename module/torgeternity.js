@@ -141,7 +141,6 @@ Hooks.once('init', async function () {
   CONFIG.JournalEntryPage.dataModels.dsr = DsrModel;
   CONFIG.JournalEntryPage.typeIcons.dsr = 'fa-solid fa-globe';
   DocumentSheetConfig.registerSheet(JournalEntryPage, 'torgeternity', TorgeternityDsrSheet, {
-    label: 'DSR',
     types: ['dsr'],
     makeDefault: true,
   });

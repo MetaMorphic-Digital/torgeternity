@@ -614,7 +614,7 @@ export default class TorgCombat extends Combat {
         return ui.notifications.info(_loc('torgeternity.sheetLabels.dsr.noDSR'));
 
       page = (await foundry.applications.api.DialogV2.input({
-        window: { title: 'torgeternity.dsr.ChooseDSR' },
+        window: { title: 'torgeternity.sheetLabels.dsr.selectDsr' },
         content: foundry.applications.fields.createSelectInput({
           name: 'dsr',
           options
@@ -629,8 +629,8 @@ export default class TorgCombat extends Combat {
     //Maybe the UUID is no longer valid
     if (!dsr) return this.unsetFlag('torgeternity', 'dsr');
     const proceed = await foundry.applications.api.DialogV2.confirm({
-      window: { title: 'torgeternity.sheetLabels.dsr.confirmRemoveTitle' },
-      content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: fromUuidSync(this.dsr).name }),
+      window: { title: 'torgeternity.sheetLabels.dsr.removeDsr' },
+      content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: dsr.name }),
       rejectClose: false,
       modal: true
     });
