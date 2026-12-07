@@ -1,7 +1,7 @@
 # TORG Eternity Changelog
 
 ## NEXT
-### New Feature: DSR Journal Pages
+### New Feature: **Dramatic Scene Resolution**
 - **Journals** A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
 - **Combat Tracker**
   - The three-dot context menu in the Combat Tracker allows you to pick a DSR journal page to use for the current Encounter.
