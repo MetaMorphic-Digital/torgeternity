@@ -1,6 +1,9 @@
 # TORG Eternity Changelog
 
 ## NEXT
+### New Features
+- A new Journal Page type of "DSR" is available, where you can configure the steps for a **Dramatic Scene Resolution**.
+### Improvements
 - Ensure "View Artwork" button is available on the Threat Card image even when the Actor is not editable.
 
 ## 14.7.9 - Threat Card Improvements

@@ -31,6 +31,9 @@
       "drama": "Drama",
       "cosm": "Cosm"
     },
+    "JournalEntryPage": {
+      "dsr": "DSR"
+    },
     "RegionBehavior": {
       "replaceAxioms": "Replace Zone Axioms",
       "torgApplyEffect": "Apply Active Effects (Torg)"
@@ -1121,6 +1124,13 @@
       "details": "Details",
       "difficulty": "Difficulty",
       "dn": "DN",
+      "dsr": {
+        "failure": "Failure",
+        "outcomes": "Outcomes",
+        "success": "Success",
+        "test1": "Skill/Attribute Test",
+        "test2": "Alt. Test"
+      },
       "earned": "Earned",
       "editableTooltip": "expand the threat sheet to display editable fields",
       "effect": "Effect",

@@ -25,7 +25,7 @@
   "version": "14.7.8",
   "compatibility": {
     "minimum": "14",
-    "verified": "14.370",
+    "verified": "14.371",
     "maximum": "14"
   },
   "esmodules": [
@@ -424,6 +424,19 @@
       "vehicleAddOn": {
         "htmlFields": [
           "description"
+        ]
+      }
+    },
+    "JournalEntryPage": {
+      "dsr": {
+        "htmlFields": [
+          "description",
+          "stepA.description",
+          "stepB.description",
+          "stepC.description",
+          "stepD.description",
+          "success",
+          "failure"
         ]
       }
     },
