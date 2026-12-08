@@ -169,7 +169,7 @@
       <legend>DSR</legend>
       <div class="flexrow">
         {{localize 'torgeternity.sheetLabels.dsr.remainingRounds'}}:
-        {{numberInput combat.dsrRemainingRounds name='flags.torgeternity.dsrRemainingRounds' class="dsrRemainingRounds" step=1}}
+        {{numberInput combat.dsrRemainingRounds name='flags.torgeternity.dsrRemainingRounds' class="dsrRemainingRounds" step=1 readonly=(not user.isGM)}}
         <div></div>
       </div>
       <p {{#if showDsrDetail}}data-tooltip-html='{{{localize dsr.system.description}}}' {{/if}}>{{dsr.name}}</p>
