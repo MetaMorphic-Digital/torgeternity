@@ -2,7 +2,7 @@
 
 ## 14.8.1
 - Prevent non-GM users from having an editable remaining rounds field (it generates an error if the user tries to submit the change).
-- Add reference to the DSR journal entries in the Introductory Rules journal (in EN version only).
+- Add reference to the DSR journal entries in the Introductory Rules journal.
 
 ## 14.8.0 - Dramatic Scene Resolution
 ### New Feature: **Dramatic Scene Resolution**
