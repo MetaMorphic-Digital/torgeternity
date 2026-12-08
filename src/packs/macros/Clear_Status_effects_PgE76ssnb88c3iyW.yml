@@ -6,7 +6,7 @@ img: icons/svg/regen.svg
 scope: global
 command: game.torgeternity.macros.clearStatusEffects();
 folder: null
-sort: 0
+sort: 500000
 ownership:
   default: 0
   s0Eq742Hj4e1Qv9j: 3
@@ -15,10 +15,10 @@ flags: {}
 _stats:
   systemId: torgeternity
   systemVersion: 3.8.1
-  coreVersion: '13.345'
+  coreVersion: '14.370'
   createdTime: 1709974730448
-  modifiedTime: 1716827807226
-  lastModifiedBy: VAnYow5sWS9EJzo0
+  modifiedTime: 1795525984775
+  lastModifiedBy: iOcCVm1cmrYXOubH
   compendiumSource: null
   duplicateSource: null
   exportSource: null

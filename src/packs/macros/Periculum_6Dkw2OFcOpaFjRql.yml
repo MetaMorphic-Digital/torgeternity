@@ -14,13 +14,13 @@ flags:
 _stats:
   compendiumSource: Compendium.torgeternity.macros.Macro.CdoBiDgMPiRHfsIK
   duplicateSource: null
-  coreVersion: '13.345'
+  coreVersion: '14.370'
   systemId: torgeternity
   systemVersion: 12.3.0
   createdTime: 1729793056711
-  modifiedTime: 1729793056711
-  lastModifiedBy: bhHZEEhOa3nLzlWn
+  modifiedTime: 1795525984774
+  lastModifiedBy: iOcCVm1cmrYXOubH
   exportSource: null
 _id: 6Dkw2OFcOpaFjRql
-sort: 0
+sort: 100000
 _key: '!macros!6Dkw2OFcOpaFjRql'
