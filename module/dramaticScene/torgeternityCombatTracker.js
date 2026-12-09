@@ -629,8 +629,13 @@ export default class torgeternityCombatTracker extends foundry.applications.side
   static #onOpenDSR(event, button) {
     if (event.srcElement.tagName === 'INPUT') return;
     const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
-    if (dsr && dsr.visible)
-      dsr.parent.sheet.render({ force: true, pageId: dsr.id });
+    if (dsr.sheet.isVisible) {
+      dsr.parent.sheet.render({
+        force: true,
+        pageId: dsr.id,
+        mode: foundry.applications.sheets.journal.JournalEntrySheet.VIEW_MODES.SINGLE,
+      });
+    }
     event.preventDefault();
   }
 
