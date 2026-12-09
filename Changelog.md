@@ -1,6 +1,6 @@
 # TORG Eternity Changelog
 
-## 14.8.1
+## 14.8.1 - DSR updates
 - The DSR journal page can be set to **LIMITED** ownership for players, so that when a Player opens it they see ONLY the name of each step and the skill/attribute tests required for each step, and the total number of rounds available for the DSR. (This can be applied either at the journal level or for each individual page.)
 - Prevent non-GM users from having an editable remaining rounds field (it generates an error if the user tries to submit the change).
 - Add reference to the DSR journal entries in the Introductory Rules journal.
