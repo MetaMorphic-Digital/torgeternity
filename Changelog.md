@@ -5,6 +5,7 @@
 - Prevent non-GM users from having an editable remaining rounds field (it generates an error if the user tries to submit the change).
 - Add reference to the DSR journal entries in the Introductory Rules journal.
 - The DSR page used in the Combat Tracker can now also be dragged from a Journal inside a Compendium.
+- Update the Combat Tracker when the DSR journal page is changed.
 
 ## 14.8.0 - Dramatic Scene Resolution
 ### New Feature: **Dramatic Scene Resolution**

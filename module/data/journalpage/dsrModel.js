@@ -26,4 +26,13 @@ export class DsrModel extends foundry.abstract.TypeDataModel {
       failure: new fields.HTMLField(),
     }
   }
+
+  _onUpdate(changed, options, userId) {
+    super._onUpdate(changed, options, userId);
+    const tracker = ui.combat;
+    const combat = tracker?.viewed;
+    if (combat?.dsr === this.parent.uuid) {
+      tracker.render({ parts: ['header'] });
+    }
+  }
 }
