@@ -1,5 +1,9 @@
 const FATIGUED_FACTION_FLAG = 'fatiguedFaction';
 const IS_DRAMATIC_FLAG = 'isDramatic';
+const DSR_UUID_FLAG = 'dsr';
+const DSR_REMAINING_ROUNDS_FLAG = 'dsrRemainingRounds';
+const FIRST_DISPOSITION_FLAG = 'combatFirstDisposition';
+const ACTIVE_CARD_FLAG = 'activeCard';
 
 let firsttime;
 
@@ -39,7 +43,7 @@ export default class TorgCombat extends Combat {
   _onDelete(options, userId) {
     if (game.user.isActiveGM) {
       this.setCardsPlayable(true);
-      const settings = game.settings.get('torgeternity', 'deckSetting');
+      const settings = game.settings.get(game.system.id, 'deckSetting');
       const dramaDiscard = game.cards.get(settings.dramaDiscard);
       const dramaActive = game.cards.get(settings.dramaActive);
       // Discard the current Drama Card
@@ -58,8 +62,8 @@ export default class TorgCombat extends Combat {
    */
   _onUpdate(changed, options, userId) {
     if (game.user.isActiveGM && this.started) {
-      const dramaActive = game.cards.get(game.settings.get('torgeternity', 'deckSetting')?.dramaActive);
-      this.setFlag('torgeternity', 'activeCard', (dramaActive?.cards.size > 0) ? dramaActive.cards.contents[0].faces[0].img : '');
+      const dramaActive = game.cards.get(game.settings.get(game.system.id, 'deckSetting')?.dramaActive);
+      this.setFlag(game.system.id, ACTIVE_CARD_FLAG, (dramaActive?.cards.size > 0) ? dramaActive.cards.contents[0].faces[0].img : '');
     }
     super._onUpdate(changed, options, userId);
   }
@@ -75,12 +79,12 @@ export default class TorgCombat extends Combat {
     await super._onEnter(combatant);
 
     if (this.started) {
-      const whoFirst = await this.getFlag('torgeternity', 'combatFirstDisposition');
+      const whoFirst = await this.getFlag(game.system.id, FIRST_DISPOSITION_FLAG);
       combatant.update({ initiative: this.#getInitiative(combatant, whoFirst) });
 
       if (combatant.token?.disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY && this.heroConflict === 'confused') {
         const hand = combatant.actor?.getDefaultHand();
-        if (hand) hand.setFlag('torgeternity', 'disablePlayCards', true)
+        if (hand) hand.setFlag(game.system.id, 'disablePlayCards', true)
       }
 
       // Check if the turn marker should be immediately displayed
@@ -96,7 +100,7 @@ export default class TorgCombat extends Combat {
     // Cancel "cannot play cards"
     if (combatant.token?.disposition === CONST.TOKEN_DISPOSITIONS.FRIENDLY && this.heroConflict === 'confused') {
       const hand = combatant.actor?.getDefaultHand();
-      if (hand) hand.setFlag('torgeternity', 'disablePlayCards', false)
+      if (hand) hand.setFlag(game.system.id, 'disablePlayCards', false)
     }
     combatant.token?.object?.renderFlags.set({ refreshTurnMarker: true })
     return super._onExit(combatant);
@@ -104,12 +108,12 @@ export default class TorgCombat extends Combat {
 
   get currentDrama() {
     if (!this.started) return null;
-    const dramaActive = game.cards.get(game.settings.get('torgeternity', 'deckSetting').dramaActive);
+    const dramaActive = game.cards.get(game.settings.get(game.system.id, 'deckSetting').dramaActive);
     return dramaActive.cards.size ? dramaActive.cards.contents[0] : null;
   }
 
   async setIsDramatic(value) {
-    const result = await this.setFlag('torgeternity', IS_DRAMATIC_FLAG, value)
+    const result = await this.setFlag(game.system.id, IS_DRAMATIC_FLAG, value)
     if (!result) return;  // unchanged
 
     // Update combat effects
@@ -118,7 +122,7 @@ export default class TorgCombat extends Combat {
   }
 
   get isDramatic() {
-    return this.getFlag('torgeternity', IS_DRAMATIC_FLAG) ?? false;
+    return this.getFlag(game.system.id, IS_DRAMATIC_FLAG) ?? false;
   }
 
   get approvedActions() {
@@ -147,12 +151,12 @@ export default class TorgCombat extends Combat {
    * 
    */
   async resetDramaDeck() {
-    const dramaDeck = game.cards.get(game.settings.get('torgeternity', 'deckSetting').dramaDeck);
+    const dramaDeck = game.cards.get(game.settings.get(game.system.id, 'deckSetting').dramaDeck);
     if (!dramaDeck) return;
     await dramaDeck.recall();
     await dramaDeck.shuffle();
     // Mark no active drama card
-    await this.setFlag('torgeternity', 'activeCard', '');
+    await this.setFlag(game.system.id, ACTIVE_CARD_FLAG, '');
     await this.setCardsPlayable(true);
   }
 
@@ -177,7 +181,7 @@ export default class TorgCombat extends Combat {
    */
 
   async drawDramaCard() {
-    const settings = game.settings.get('torgeternity', 'deckSetting');
+    const settings = game.settings.get(game.system.id, 'deckSetting');
     const dramaDeck = game.cards.get(settings.dramaDeck);
     const dramaDiscard = game.cards.get(settings.dramaDiscard);
     const dramaActive = game.cards.get(settings.dramaActive);
@@ -199,11 +203,11 @@ export default class TorgCombat extends Combat {
    * Set the effects of the current drama card
    */
   async #setDramaEffects(card) {
-    await this.setFlag('torgeternity', 'activeCard', card ? card.faces[0].img : '');
+    await this.setFlag(game.system.id, ACTIVE_CARD_FLAG, card ? card.faces[0].img : '');
 
     // Sort combatants based on which faction is first
     const whoFirst = (this.isDramatic ? card.system.heroesFirstDramatic : card.system.heroesFirstStandard) ? CONST.TOKEN_DISPOSITIONS.FRIENDLY : CONST.TOKEN_DISPOSITIONS.HOSTILE;
-    await this.setFlag('torgeternity', 'combatFirstDisposition', whoFirst);
+    await this.setFlag(game.system.id, FIRST_DISPOSITION_FLAG, whoFirst);
 
     const updates = [];
     for (const combatant of this.turns) {
@@ -308,7 +312,7 @@ export default class TorgCombat extends Combat {
       })),
       { updateAll: true });
     this.setCardsPlayable(true);
-    this.unsetFlag('torgeternity', FATIGUED_FACTION_FLAG);
+    this.unsetFlag(game.system.id, FATIGUED_FACTION_FLAG);
     if (this.dsr)
       this.dsrRemainingRounds = this.dsrRemainingRounds - 1;
 
@@ -337,7 +341,7 @@ export default class TorgCombat extends Combat {
     for (const actor of this.getFactionActors('heroes')) {
       const hand = actor.getDefaultHand();
       // use 'disablePlayCards' so that when the flag is undefined, cards can be played
-      if (hand) hand.setFlag('torgeternity', 'disablePlayCards', !value)
+      if (hand) hand.setFlag(game.system.id, 'disablePlayCards', !value)
     }
   }
 
@@ -362,7 +366,7 @@ export default class TorgCombat extends Combat {
         })),
       { updateAll: true });
     this.setCardsPlayable(true);
-    this.unsetFlag('torgeternity', FATIGUED_FACTION_FLAG);
+    this.unsetFlag(game.system.id, FATIGUED_FACTION_FLAG);
 
     return this.#sendDramaChat('flurry', faction);
   }
@@ -406,7 +410,7 @@ export default class TorgCombat extends Combat {
   async dramaFatigued(faction) {
     // At the end of an Actor's turn, they take 2 points of shock
     console.log('Drama Fatigued', faction)
-    this.setFlag('torgeternity', FATIGUED_FACTION_FLAG, faction);
+    this.setFlag(game.system.id, FATIGUED_FACTION_FLAG, faction);
     return this.#sendDramaChat('fatigued', faction);
   }
 
@@ -472,7 +476,7 @@ export default class TorgCombat extends Combat {
   dramaEndOfTurn(combatant) {
     const actor = combatant.actor;
     if (!actor) return;
-    if (this.getFlag('torgeternity', FATIGUED_FACTION_FLAG) === this.getCombatantFaction(combatant) &&
+    if (this.getFlag(game.system.id, FATIGUED_FACTION_FLAG) === this.getCombatantFaction(combatant) &&
       !actor.defenseTraits.includes('ignoreShock')) {
 
       let chatOutput = `<h2>${_loc(
@@ -502,7 +506,7 @@ export default class TorgCombat extends Combat {
   async restorePreviousDrama() {
     if (!game.user.isGM) return;
 
-    const settings = game.settings.get('torgeternity', 'deckSetting');
+    const settings = game.settings.get(game.system.id, 'deckSetting');
     const dramaDeck = game.cards.get(settings.dramaDeck);
     const dramaDiscard = game.cards.get(settings.dramaDiscard);
     const dramaActive = game.cards.get(settings.dramaActive);
@@ -568,7 +572,7 @@ export default class TorgCombat extends Combat {
 
     let result;
     if (!success) {
-      if (game.settings.get('torgeternity', 'autoDisconnect'))
+      if (game.settings.get(game.system.id, 'autoDisconnect'))
         await actor.toggleStatusEffect('disconnected', { active: true });
       result = _loc('torgeternity.chatText.contradiction.hasDisconnected');
     } else {
@@ -584,7 +588,7 @@ export default class TorgCombat extends Combat {
                 <div class="dice">
       <ol class="dice-rolls">
       <li class="roll die d20" 
-      ${game.settings.get('torgeternity', 'useRenderedTorgDice') ? 'style="background-image: url(systems/torgeternity/images/Torgd20.svg);";' : ''}>${dieNum}</li>
+      ${game.settings.get(game.system.id, 'useRenderedTorgDice') ? 'style="background-image: url(systems/torgeternity/images/Torgd20.svg);";' : ''}>${dieNum}</li>
       </ol>
                 </div>
               </section>
@@ -600,59 +604,44 @@ export default class TorgCombat extends Combat {
     })
   }
 
+  // DRAMATIC SKILL RESOLUTION (DSR)
+
   get dsr() {
-    return this.getFlag('torgeternity', 'dsr');
+    return this.getFlag(game.system.id, DSR_UUID_FLAG);
   }
 
-  async selectDsr(page) {
-    if (!page) {
-      // Prompt for the user to pick a Journal Entry Page DSR
-      const options = [];
-      for (const journal of game.journal) {
-        for (const page of journal.pages) {
-          if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
-        }
-      }
-      if (!options.length)
-        return ui.notifications.info(_loc('torgeternity.sheetLabels.dsr.noDSR'));
-
-      page = (await foundry.applications.api.DialogV2.input({
-        window: { title: 'torgeternity.sheetLabels.dsr.selectDsr' },
-        content: foundry.applications.fields.createSelectInput({
-          name: 'dsr',
-          options
-        }).outerHTML,
-      }))?.dsr;
-    }
-    if (page)
-      return this.update({
-        'flags.torgeternity.dsr': page,
-        'flags.torgeternity.dsrRemainingRounds': fromUuidSync(page, { strict: false })?.system.numberRounds ?? 0
-      });
+  // Can't be setter since it is async
+  async setDsr(pageUuid) {
+    const dsr = await fromUuid(pageUuid, { strict: false });
+    if (!dsr) return console.warn(`setDsr: pageUuid does not exist: ${pageUuid}`);
+    return this.update({
+      'flags.torgeternity.dsr': pageUuid,
+      'flags.torgeternity.dsrRemainingRounds': dsr.system.numberRounds ?? 0
+    })
   }
 
   async clearDsr() {
-    const dsr = fromUuidSync(this.dsr, { strict: false });
+    const dsr = await fromUuid(this.dsr, { strict: false });
     //Maybe the UUID is no longer valid
-    if (!dsr) return this.unsetFlag('torgeternity', 'dsr');
-    const proceed = await foundry.applications.api.DialogV2.confirm({
+    const proceed = !dsr || await foundry.applications.api.DialogV2.confirm({
       window: { title: 'torgeternity.sheetLabels.dsr.removeDsr' },
       content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: dsr.name }),
       rejectClose: false,
       modal: true
     });
-    if (proceed)
-      return this.unsetFlag('torgeternity', 'dsr');
+    if (proceed) return this.unsetFlag(game.system.id, DSR_UUID_FLAG);
+
   }
 
   set dsrRemainingRounds(value) {
     // Ensure we only store a valid number
     value = Number.fromString(value);
     if (Number.isNaN(value)) return;
-    this.setFlag('torgeternity', 'dsrRemainingRounds', value);
+    this.setFlag(game.system.id, DSR_REMAINING_ROUNDS_FLAG, value);
   }
+
   get dsrRemainingRounds() {
-    return this.getFlag('torgeternity', 'dsrRemainingRounds') ?? 0;
+    return this.getFlag(game.system.id, DSR_REMAINING_ROUNDS_FLAG) ?? 0;
   }
 }
 

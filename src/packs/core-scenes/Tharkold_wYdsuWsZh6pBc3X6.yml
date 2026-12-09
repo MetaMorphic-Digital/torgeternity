@@ -38,18 +38,20 @@ flags:
     dimLightThreshold: 0.2
     darkThreshold: 0.7
     cosm2: none
+    otherName1: ''
+    otherName2: ''
   core: {}
 journalEntryPage: null
 _stats:
   compendiumSource: null
   duplicateSource: null
   exportSource: null
-  coreVersion: '14.364'
+  coreVersion: '14.371'
   systemId: torgeternity
-  systemVersion: 13.24.1
+  systemVersion: 14.8.0
   createdTime: 1772552475850
-  modifiedTime: 1772552871660
-  lastModifiedBy: CPwBNCoOtt6eU6Hc
+  modifiedTime: 1796745164243
+  lastModifiedBy: iOcCVm1cmrYXOubH
 regions: []
 environment:
   globalLight:
@@ -123,6 +125,16 @@ levels:
       levels: []
     sort: 0
     flags: {}
+    _stats:
+      coreVersion: '14.370'
+      systemId: torgeternity
+      systemVersion: 13.24.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
     _key: '!scenes.levels!wYdsuWsZh6pBc3X6.defaultLevel0000'
 shiftX: 0
 shiftY: 0

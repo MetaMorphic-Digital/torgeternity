@@ -8,7 +8,8 @@ export class TorgeternityDsrSheet extends foundry.applications.sheets.journal.Jo
     classes: ["dsr"],
     window: {
       icon: "fa-solid fa-image"
-    }
+    },
+    viewPermission: CONST.DOCUMENT_OWNERSHIP_LEVELS.LIMITED
   };
 
   /** @inheritDoc */
@@ -36,6 +37,7 @@ export class TorgeternityDsrSheet extends foundry.applications.sheets.journal.Jo
   /** @inheritDoc */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    context.isLimited = this.document.limited;
     context.systemFields = this.page.system.schema.fields;
     context.dsr = this.page.system;
     context.CONFIG = CONFIG.torgeternity;

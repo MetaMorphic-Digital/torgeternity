@@ -12,13 +12,13 @@ flags: {}
 _stats:
   compendiumSource: null
   duplicateSource: null
-  coreVersion: '13.345'
+  coreVersion: '14.370'
   systemId: torgeternity
   systemVersion: 12.2.0
   createdTime: 1722058356317
-  modifiedTime: 1722058356317
-  lastModifiedBy: RqPNkwrogJP7Mmsh
+  modifiedTime: 1795525984775
+  lastModifiedBy: iOcCVm1cmrYXOubH
   exportSource: null
 _id: sZsA7sBGVaCJTzz0
-sort: 0
+sort: 900000
 _key: '!macros!sZsA7sBGVaCJTzz0'

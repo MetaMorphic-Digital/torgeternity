@@ -21,24 +21,17 @@ pages:
         termine les quatre étapes en cinq tours ou moins, elle réussit. Les
         étapes de la mission sont désignées comme étant les étapes A à D. Le MJ
         déterminera la nature et la difficulté de chaque étape du test de
-        compétence.</p>
-
-        <blockquote>
-
-        <p> </p>
-
-        <p><strong>Remarque sur le système Foundry</strong> : le suiveur de
-        combat comprend un outil qui vous permet de suivre l'étape actuelle
-        d'une résolution dramatique de compétence. Par défaut, l'outil affiche
-        "No DSR". En cliquant sur l'outil, vous pouvez faire avancer le DSR à
-        l'étape A, puis - par la suite - aux étapes B à D.</p>
-
-        </blockquote>
-
-        <p> </p>
-
-        <p>Commencez un nouveau
-        @UUID[Compendium.torgeternity.basic-rules-fr.JournalEntry.v3rvYofTLiD0EgfS]{Combat} 
+        compétence.</p><blockquote><p></p><p><strong>Remarque sur le système
+        Foundry</strong> : le suiveur de combat comprend un outil qui vous
+        permet de suivre l'étape actuelle d'une résolution dramatique de
+        compétence. Par défaut, l'outil affiche "No DSR". En cliquant sur
+        l'outil, vous pouvez faire avancer le DSR à l'étape A, puis - par la
+        suite - aux étapes B à D.</p><p>Vous pouvez aussi créer une page de
+        journal de type RDT, qui définira les étapes nécessaires à la Résolution
+        Dramatique d'une Tâche. Cette page apparaîtra dans le tracker de combat
+        après l'avoir glissé/déposé dans la section supérieure de
+        celui-ci.</p></blockquote><p></p><p>Commencez un nouveau
+        @UUID[Compendium.torgeternity.basic-rules-fr.JournalEntry.v3rvYofTLiD0EgfS]{Combat}
         dans le Combat Tracker pour indiquer que la tâche a commencé, en faisant
         référence à la ligne de conflit appropriée, selon que la scène est
         Standard ou Dramatique. Tout ou partie des lettres A à D peuvent
@@ -47,93 +40,61 @@ pages:
         peut être tentée que si sa lettre apparaît sur la carte, et chaque étape
         doit être effectuée dans l'ordre. Ainsi, si l'étape A apparaît, un
         Chevalier des tempêtes peut tenter l'épreuve que le MJ désigne pour
-        l'étape A.</p>
-
-        <p> </p>
-
-        <p>Un seul Chevalier des tempêtes peut tenter une étape au cours du
-        tour. Les autres peuvent aider en combinant leurs actions. Chacun
-        choisit : d'accorder au Chevalier des tempêtes en tête un simple bonus
-        de +1-ou de tenter le test et de ne rien accorder en cas d'échec, un
-        bonus de +1 en cas de succès simple, +2 en cas de bon succès, ou +3 en
-        cas de succès spectaculaire. Une RDT est une rencontre, ce qui signifie
-        que les cartes ne peuvent être jouées qu'à partir du Réservoir d'Action.
-        Voir
-        @UUID[Compendium.torgeternity.basic-rules-fr.JournalEntry.v3rvYofTLiD0EgfS]{Combat} 
-        pour plus de détails concernant les mains et les réserves d'action.</p>
-
-        <p> </p>
-
-        <p>Les chevaliers des tempêtes devraient choisir qui tente l'étape et
-        laisser les autres passer en premier pour empiler des bonus ou obtenir
-        des cartes Destin de soutien dans leurs réserves d'action. Si le premier
-        personnage échoue, le test de compétence ne peut plus être tenté au
-        cours du même round. Un personnage différent peut prendre la tête à
-        chaque tour.</p>
-
-        <p> </p>
-
-        <p>Les RDT ne se déroulent pas toujours sans incident. Des menaces
-        peuvent attaquer les personnages, et un round de combat peut se dérouler
-        en même temps que la RDT . Les cartes en jeu et le nombre de
-        possibilités peuvent être encore plus importants que les compétences du
-        personnage, alors soyez flexible !</p>
-
-        <p> </p>
-
-        <h3>Étapes multiples</h3>
-
-        <p>Si plusieurs étapes sont disponibles sur la carte, le Chevalier des
-        tempêtes de tête peut effectuer une action multiple pour tenter les deux
-        étapes. Lancez un seul bonus et appliquez-le aux deux valeurs de
-        compétences, avec une pénalité supplémentaire de -2 pour chaque action
-        supplémentaire. Ainsi, si l'étape A a déjà été résolue et que la
-        prochaine carte Action mentionne les étapes B et C, le personnage qui
-        prend la tête de l'équipe pour ce tour peut effectuer un seul jet avec
-        une pénalité de -2 et générer un total pour les étapes B et C. Notez
-        qu'une Rafale donne à toute l'équipe un tour supplémentaire, ce qui
-        signifie que deux étapes différentes peuvent être tentées, et qu'un
-        personnage différent peut mener la seconde tentative !</p>
-
-        <p> </p>
-
-        <h3>Dilemmes</h3>
-
-        <p>Si un Dilemme apparaît sur la carte, il compte comme l'étape actuelle
-        disponible (A si vous venez de commencer, B si vous avez terminé A, et
-        ainsi de suite), mais il y a une conséquence en cas d'échec. Ne pas
-        essayer du tout pendant le tour compte comme un échec !</p>
-
-        <p> </p>
-
-        <ul>
-
-        <li><strong>Complication </strong>: Quelque chose se produit qui
-        pourrait potentiellement rendre la résolution du RDS plus difficile à
-        l'avenir. Si l'étape échoue, tous les tests futurs contre le RDT
-        subissent une pénalité de -1.</li>
-
-        <li><strong>Revers possibles</strong> : Quelque chose s'est produit qui
-        obligera le groupe à revenir en arrière et à répéter une étape
-        précédente. Ainsi, si le groupe échoue au test de l'étape C pendant ce
-        tour, il devra à nouveau effectuer l'étape B à la place.</li>
-
-        <li><strong>Problème critique</strong> : Quelque chose se produit qui
-        menace d'annuler complètement les progrès des personnages. S'ils
-        échouent à l'étape pendant ce tour, toutes les étapes terminées sont
-        perdues.</li>
-
-        </ul>
-
-        <h3>Ultime tentative</h3>
-
-        <p>Si c'est le cinquième tour et que les étapes ne sont pas réunies pour
-        accomplir la tâche, tout n'est pas perdu. L'équipe peut tenter un
-        dernier effort. Il s'agit d'une action multiple qui doit tenter chaque
-        étape restante et qui subit une pénalité supplémentaire de -2. Ainsi,
-        s'il restait les étapes B, C et D, le dernier effort subirait une
-        pénalité de -6 pour les trois compétences. Choisissez soigneusement la
-        piste pour cette dernière tentative !</p>
+        l'étape A.</p><p></p><p>Un seul Chevalier des tempêtes peut tenter une
+        étape au cours du tour. Les autres peuvent aider en combinant leurs
+        actions. Chacun choisit : d'accorder au Chevalier des tempêtes en tête
+        un simple bonus de +1-ou de tenter le test et de ne rien accorder en cas
+        d'échec, un bonus de +1 en cas de succès simple, +2 en cas de bon
+        succès, ou +3 en cas de succès spectaculaire. Une RDT est une rencontre,
+        ce qui signifie que les cartes ne peuvent être jouées qu'à partir du
+        Réservoir d'Action. Voir
+        @UUID[Compendium.torgeternity.basic-rules-fr.JournalEntry.v3rvYofTLiD0EgfS]{Combat}
+        pour plus de détails concernant les mains et les réserves
+        d'action.</p><p></p><p>Les chevaliers des tempêtes devraient choisir qui
+        tente l'étape et laisser les autres passer en premier pour empiler des
+        bonus ou obtenir des cartes Destin de soutien dans leurs réserves
+        d'action. Si le premier personnage échoue, le test de compétence ne peut
+        plus être tenté au cours du même round. Un personnage différent peut
+        prendre la tête à chaque tour.</p><p></p><p>Les RDT ne se déroulent pas
+        toujours sans incident. Des menaces peuvent attaquer les personnages, et
+        un round de combat peut se dérouler en même temps que la RDT . Les
+        cartes en jeu et le nombre de possibilités peuvent être encore plus
+        importants que les compétences du personnage, alors soyez flexible
+        !</p><p></p><h3>Étapes multiples</h3><p>Si plusieurs étapes sont
+        disponibles sur la carte, le Chevalier des tempêtes de tête peut
+        effectuer une action multiple pour tenter les deux étapes. Lancez un
+        seul bonus et appliquez-le aux deux valeurs de compétences, avec une
+        pénalité supplémentaire de -2 pour chaque action supplémentaire. Ainsi,
+        si l'étape A a déjà été résolue et que la prochaine carte Action
+        mentionne les étapes B et C, le personnage qui prend la tête de l'équipe
+        pour ce tour peut effectuer un seul jet avec une pénalité de -2 et
+        générer un total pour les étapes B et C. Notez qu'une Rafale donne à
+        toute l'équipe un tour supplémentaire, ce qui signifie que deux étapes
+        différentes peuvent être tentées, et qu'un personnage différent peut
+        mener la seconde tentative !</p><p></p><h3>Dilemmes</h3><p>Si un Dilemme
+        apparaît sur la carte, il compte comme l'étape actuelle disponible (A si
+        vous venez de commencer, B si vous avez terminé A, et ainsi de suite),
+        mais il y a une conséquence en cas d'échec. Ne pas essayer du tout
+        pendant le tour compte comme un échec
+        !</p><p></p><ul><li><p><strong>Complication </strong>: Quelque chose se
+        produit qui pourrait potentiellement rendre la résolution du RDS plus
+        difficile à l'avenir. Si l'étape échoue, tous les tests futurs contre le
+        RDT subissent une pénalité de -1.</p></li><li><p><strong>Revers
+        possibles</strong> : Quelque chose s'est produit qui obligera le groupe
+        à revenir en arrière et à répéter une étape précédente. Ainsi, si le
+        groupe échoue au test de l'étape C pendant ce tour, il devra à nouveau
+        effectuer l'étape B à la place.</p></li><li><p><strong>Problème
+        critique</strong> : Quelque chose se produit qui menace d'annuler
+        complètement les progrès des personnages. S'ils échouent à l'étape
+        pendant ce tour, toutes les étapes terminées sont
+        perdues.</p></li></ul><h3>Ultime tentative</h3><p>Si c'est le cinquième
+        tour et que les étapes ne sont pas réunies pour accomplir la tâche, tout
+        n'est pas perdu. L'équipe peut tenter un dernier effort. Il s'agit d'une
+        action multiple qui doit tenter chaque étape restante et qui subit une
+        pénalité supplémentaire de -2. Ainsi, s'il restait les étapes B, C et D,
+        le dernier effort subirait une pénalité de -6 pour les trois
+        compétences. Choisissez soigneusement la piste pour cette dernière
+        tentative !</p>
     _id: Rms5EoJ7INEo5mlE
     image: {}
     video:
@@ -148,10 +109,10 @@ pages:
     _stats:
       systemId: null
       systemVersion: null
-      coreVersion: '13.345'
-      createdTime: null
-      modifiedTime: null
-      lastModifiedBy: null
+      coreVersion: '14.371'
+      createdTime: 1796730273995
+      modifiedTime: 1796730273995
+      lastModifiedBy: iOcCVm1cmrYXOubH
       compendiumSource: null
       duplicateSource: null
       exportSource: null
@@ -160,6 +121,7 @@ pages:
 ownership:
   kz1RJu8vrAPmTUwN: 3
   VAnYow5sWS9EJzo0: 3
+  default: 0
 _stats:
   systemId: torgeternity
   systemVersion: 3.8.1

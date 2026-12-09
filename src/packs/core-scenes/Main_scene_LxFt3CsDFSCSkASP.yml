@@ -39,6 +39,8 @@ flags:
     cosm: none
     zone: pure
     cosm2: none
+    otherName1: ''
+    otherName2: ''
   core: {}
 _id: LxFt3CsDFSCSkASP
 ownership:
@@ -48,11 +50,11 @@ ownership:
 journalEntryPage: null
 _stats:
   systemId: torgeternity
-  systemVersion: 13.24.1
-  coreVersion: '14.364'
+  systemVersion: 14.8.0
+  coreVersion: '14.371'
   createdTime: 1716827808907
-  modifiedTime: 1772552548667
-  lastModifiedBy: CPwBNCoOtt6eU6Hc
+  modifiedTime: 1796745166682
+  lastModifiedBy: iOcCVm1cmrYXOubH
   compendiumSource: Scene.wB8N2w9glm6jjIWK
   duplicateSource: null
   exportSource: null
@@ -122,6 +124,16 @@ levels:
       levels: []
     sort: 0
     flags: {}
+    _stats:
+      coreVersion: '14.370'
+      systemId: torgeternity
+      systemVersion: 13.24.1
+      createdTime: null
+      modifiedTime: null
+      lastModifiedBy: null
+      compendiumSource: null
+      duplicateSource: null
+      exportSource: null
     _key: '!scenes.levels!LxFt3CsDFSCSkASP.defaultLevel0000'
 shiftX: 0
 shiftY: 0
