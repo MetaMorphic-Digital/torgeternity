@@ -71,7 +71,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     context.approvedActions = combat?.approvedActionsText;
     context.dsrLine = combat?.dsrText;
     context.dramaRule = await foundry.applications.ux.TextEditor.enrichHTML(combat?.dramaRule);
-    context.dsr = combat?.dsr && fromUuidSync(combat.dsr, { strict: false });
+    context.dsr = await fromUuid(combat?.dsr, { strict: false });
     context.dsrStep = context.dsr && context.dsr.system[`step${combat.getFlag('torgeternity', 'dsrStage')}`];
     context.dsrTest1 = context.dsrStep?.test1dn && await enrichHTML(`@Check[${context.dsrStep.test1skill}|dn=${context.dsrStep.test1dn}]`);
     context.dsrTest2 = context.dsrStep?.test2dn && await enrichHTML(`@Check[${context.dsrStep.test2skill}|dn=${context.dsrStep.test2dn}]`);
@@ -202,18 +202,19 @@ export default class torgeternityCombatTracker extends foundry.applications.side
     if (data.type !== 'JournalEntryPage')
       return console.debug('Ignoring drop of non-JournalEntryPage document')
     if (this.viewed.dsr === data.uuid) return console.debug('Ignoring drop of existing DSR');
-    const page = fromUuidSync(data.uuid, { strict: false });
+    const page = await fromUuid(data.uuid, { strict: false });
     if (page.type !== 'dsr')
       return console.debug('Ignoring drop of non-DSR journal page')
-    // If a DSR is already selected, confirm that replacement is desired
-    if (this.viewed.dsr && !await foundry.applications.api.DialogV2.confirm({
+    // If a DSR is already selected, confirm that replacement is desired (selected DSR might no longer exist)
+    const dsr = await fromUuid(this.viewed.dsr);
+    if (dsr && !await foundry.applications.api.DialogV2.confirm({
       window: { title: 'torgeternity.sheetLabels.dsr.confirmReplaceTitle' },
-      content: _loc('torgeternity.sheetLabels.dsr.confirmReplace', { from: fromUuidSync(this.viewed.dsr).name, to: page.name }),
+      content: _loc('torgeternity.sheetLabels.dsr.confirmReplace', { from: dsr.name, to: page.name }),
       rejectClose: false,
       modal: true
     }))
       return console.debug('User rejected changing the DSR');
-    this.viewed.selectDsr(data.uuid);
+    this.viewed.setDsr(data.uuid);
   }
 
   /**
@@ -227,7 +228,7 @@ export default class torgeternityCombatTracker extends foundry.applications.side
       label: "torgeternity.sheetLabels.dsr.selectDsr",
       icon: '<i class="fa-solid fa-signs-post"></i>',
       visible: () => game.user.isGM && !!this.viewed && !this.viewed.dsr,
-      onClick: () => this.viewed.selectDsr()
+      onClick: torgeternityCombatTracker.#selectDsr.bind(this)
     }, {
       label: "torgeternity.sheetLabels.dsr.removeDsr",
       icon: '<i class="fa-solid fa-signs-post"></i>',
@@ -626,10 +627,32 @@ export default class torgeternityCombatTracker extends foundry.applications.side
       combatants.map(combatant => combatant.update({ group }));
   }
 
-  static #onOpenDSR(event, button) {
+  static async #selectDsr() {
+    // Prompt for the user to pick a Journal Entry Page DSR
+    const options = [];
+    for (const journal of game.journal) {
+      for (const page of journal.pages) {
+        if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
+      }
+    }
+    if (!options.length)
+      return ui.notifications.info(_loc('torgeternity.sheetLabels.dsr.noDSR'));
+
+    const page = (await foundry.applications.api.DialogV2.input({
+      window: { title: 'torgeternity.sheetLabels.dsr.selectDsr' },
+      content: foundry.applications.fields.createSelectInput({
+        name: 'dsr',
+        options
+      }).outerHTML,
+    }))?.dsr;
+
+    if (page) this.viewed.setDsr(page);
+  }
+
+  static async #onOpenDSR(event, button) {
     if (event.srcElement.tagName === 'INPUT') return;
-    const dsr = fromUuidSync(this.viewed.dsr, { strict: false });
-    if (dsr.sheet.isVisible) {
+    const dsr = await fromUuid(this.viewed.dsr, { strict: false });
+    if (dsr?.sheet?.isVisible) {
       dsr.parent.sheet.render({
         force: true,
         pageId: dsr.id,

@@ -600,49 +600,33 @@ export default class TorgCombat extends Combat {
     })
   }
 
+  // DRAMATIC SKILL RESOLUTION (DSR)
+
   get dsr() {
     return this.getFlag('torgeternity', 'dsr');
   }
 
-  async selectDsr(page) {
-    if (!page) {
-      // Prompt for the user to pick a Journal Entry Page DSR
-      const options = [];
-      for (const journal of game.journal) {
-        for (const page of journal.pages) {
-          if (page.type === 'dsr') options.push({ label: page.name, value: page.uuid });
-        }
-      }
-      if (!options.length)
-        return ui.notifications.info(_loc('torgeternity.sheetLabels.dsr.noDSR'));
-
-      page = (await foundry.applications.api.DialogV2.input({
-        window: { title: 'torgeternity.sheetLabels.dsr.selectDsr' },
-        content: foundry.applications.fields.createSelectInput({
-          name: 'dsr',
-          options
-        }).outerHTML,
-      }))?.dsr;
-    }
-    if (page)
-      return this.update({
-        'flags.torgeternity.dsr': page,
-        'flags.torgeternity.dsrRemainingRounds': fromUuidSync(page, { strict: false })?.system.numberRounds ?? 0
-      });
+  // Can't be setter since it is async
+  async setDsr(pageUuid) {
+    const dsr = await fromUuid(pageUuid, { strict: false });
+    if (!dsr) return console.warn(`setDsr: pageUuid does not exist: ${pageUuid}`);
+    return this.update({
+      'flags.torgeternity.dsr': pageUuid,
+      'flags.torgeternity.dsrRemainingRounds': dsr.system.numberRounds ?? 0
+    })
   }
 
   async clearDsr() {
-    const dsr = fromUuidSync(this.dsr, { strict: false });
+    const dsr = await fromUuid(this.dsr, { strict: false });
     //Maybe the UUID is no longer valid
-    if (!dsr) return this.unsetFlag('torgeternity', 'dsr');
-    const proceed = await foundry.applications.api.DialogV2.confirm({
+    const proceed = !dsr || await foundry.applications.api.DialogV2.confirm({
       window: { title: 'torgeternity.sheetLabels.dsr.removeDsr' },
       content: _loc('torgeternity.sheetLabels.dsr.confirmRemove', { name: dsr.name }),
       rejectClose: false,
       modal: true
     });
-    if (proceed)
-      return this.unsetFlag('torgeternity', 'dsr');
+    if (proceed) return this.unsetFlag('torgeternity', 'dsr');
+
   }
 
   set dsrRemainingRounds(value) {
