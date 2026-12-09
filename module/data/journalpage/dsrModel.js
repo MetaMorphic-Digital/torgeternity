@@ -28,6 +28,7 @@ export class DsrModel extends foundry.abstract.TypeDataModel {
   }
 
   _onUpdate(changed, options, userId) {
+    // I wish there was a better way to do this, rather than connecting the model directly to a UI component.
     super._onUpdate(changed, options, userId);
     const tracker = ui.combat;
     const combat = tracker?.viewed;
