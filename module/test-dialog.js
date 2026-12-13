@@ -339,6 +339,8 @@ export class TestDialog extends HandlebarsApplicationMixin(ApplicationV2) {
    * @param html
    */
   static async #onRoll(event, form, formData) {
+    if (Hooks.call('torgTestDialogRolled', this, event, form, formData) === false) return;
+
     const fields = formData.object;
     const oldattr = this.test.attribute;
     foundry.utils.mergeObject(this.test, fields, { inplace: true });
