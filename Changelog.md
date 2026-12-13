@@ -1,5 +1,10 @@
 # TORG Eternity Changelog
 
+## NEXT
+### Bug Fix
+- Trying to add an Actor to a Vehicle will now fail if the Actor has no adds in the required skill and the skill is not marked as allowing unskilled use.
+- The skill/attribute fields of a DSR journal page are allowed to be blank.
+
 ## 14.8.1 - DSR updates
 - The DSR journal page can be set to **LIMITED** ownership for players, so that when a Player opens it they see ONLY the name of each step and the skill/attribute tests required for each step, and the total number of rounds available for the DSR. (This can be applied either at the journal level or for each individual page.)
 - Prevent non-GM users from having an editable remaining rounds field (it generates an error if the user tries to submit the change).
