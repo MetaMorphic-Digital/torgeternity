@@ -751,6 +751,7 @@
       "noVehicleOperator": "The targeted vehicle {a} doesn't have an operator. The test cannot proceed.",
       "notImplemented": "Not implemented at this moment",
       "onlyReservedCard": "Please play a reserved card while playing a dramatic scene",
+      "openCodex": "Your browser will open a new tab to show the Torg Codex",
       "openDiscord": "Your browser will open a new page to join us on our discord server ",
       "openIssue": "Your browser will open a new page to complete an issue",
       "openReference": "Your browser will open a new page to join the Torg Reference website",

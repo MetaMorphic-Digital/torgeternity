@@ -761,6 +761,7 @@
       "noVehicleOperator": "Le véhicule {a} ciblé n'a pas d'opérateur. Le test ne peut pas avoir lieu.",
       "notImplemented": "Pas encore implémenté.",
       "onlyReservedCard": "Vous ne pouvez jouer que les cartes en réserve durant une scène de combat.",
+      "openCodex": "Your browser will open a new tab to show the Torg Codex",
       "openDiscord": "Votre navigateur va ouvrir un onglet pour rejoindre Discord.",
       "openIssue": "Votre navigateur va ouvrir un onglet pour signaler un problème.",
       "openReference": "Votre navigateur va ouvrir le site Torg Reference (en anglais)",

@@ -4868,8 +4868,12 @@ dialog.externalLinks {
     font-size: 24px;
   }
 
-  button.publisher i {
-    src: 'systems/torgeternity/images/ulissesLogo.webp'
+  button[data-action="publisher"] i {
+    background-image: url('../images/ulissesLogo.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 1em;
+    width: 3em;
   }
 }
 

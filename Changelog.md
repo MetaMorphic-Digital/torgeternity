@@ -1,5 +1,10 @@
 # TORG Eternity Changelog
 
+# Translations
+```
+      "openCodex": "Your browser will open a new tab to show the Torg Codex",
+```
+
 ## NEXT
 ### Improvements
 - New Hooks:
@@ -9,6 +14,9 @@
   - Also:
     - Use `CONFIG.debug.hooks=true` to see which ones are fired and when.
     - Existing hooks might also be useful, such as `preRenderTestDialog`, `renderTestDialog` and `closeTestDialog`.
+- Links Dialog:
+  - Add a new Link to the Links dialog to open the Torg Codex at https://codex.torganized-play.org/
+  - Restore icon for the Publisher link
 
 ### Bug Fix
 - Trying to add an Actor to a Vehicle will now fail if the Actor has no adds in the required skill and the skill is not marked as allowing unskilled use.

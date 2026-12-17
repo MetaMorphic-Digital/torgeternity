@@ -757,6 +757,7 @@
       "noTokenNorActor": "Keine Token ausgewählt und kein zugewiesener Charakter gefunden, das Makro kann nicht fortgesetzt werden.",
       "notImplemented": "Aktuell noch nicht implementiert",
       "onlyReservedCard": "Bitte nur Karten aus dem Aktionenpool spielen.",
+      "openCodex": "Your browser will open a new tab to show the Torg Codex",
       "openDiscord": "Dein Browser wird einen neuen Tab öffnen, der dich zum Discord-Server weiterleitet.",
       "openReference": "Dein Browser öffnet die Torg Reference website als neue Seite",
       "openIssue": "Dein Browser wird einen neuen Tab öffnen, um diese Aufgabe durchzuführen.",
