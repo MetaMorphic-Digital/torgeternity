@@ -5,7 +5,7 @@
       "openCodex": "Your browser will open a new tab to show the Torg Codex",
 ```
 
-## NEXT
+## NEXT 14.8.2 - Validate Vehicle Occupants + Codex Link
 ### Improvements
 - New Hooks:
   - `torgTestDialogRolled(TestDialog, event, form, formData` after the user has pressed the ROLL button in the Test Dialog (return false to abort the operation).

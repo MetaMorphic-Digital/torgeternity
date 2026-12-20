@@ -1,5 +1,6 @@
 import { onManageActiveEffect, prepareActiveEffectCategories } from '../effects.js';
 const { DialogV2 } = foundry.applications.api;
+const { TextEditor } = foundry.applications.ux;
 
 /**
  *
@@ -106,7 +107,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
 
   /** @inheritdoc */
   async _onDrop(event) {
-    const dropdata = await fromUuid(foundry.applications.ux.TextEditor.getDragEventData(event)?.uuid, { strict: false });
+    const dropdata = await fromUuid(TextEditor.getDragEventData(event)?.uuid, { strict: false });
     if (!dropdata) return;
     switch (dropdata.documentName) {
       case 'Item':
@@ -143,7 +144,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       const enhancements = Array.from(this.item.system.enhancements);
       // Remove HTML tags from the description
       const elem = document.createElement("DIV");
-      elem.innerHTML = (await foundry.applications.ux.TextEditor.enrichHTML(item.system.description)).replaceAll('</p><p>', '\n');;
+      elem.innerHTML = (await TextEditor.enrichHTML(item.system.description)).replaceAll('</p><p>', '\n');;
       const desc = elem.innerText || "";
       enhancements.push({
         uuid: item.uuid,
@@ -396,7 +397,9 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
 
     if (context.item.system.enhancements) {
       for (const enhance of context.item.system.enhancements) {
-        if (enhance.uuid) enhance.uuidlink = (await fromUuid(enhance.uuid)).toAnchor().outerHTML;
+        // Allow for broken link display
+        if (enhance.uuid)
+          enhance.uuidlink = await TextEditor.enrichHTML(`@UUID[${enhance.uuid}]{${enhance.title}}`);
       }
     }
 
@@ -406,7 +409,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       : context.item.system.itemsToBestow;
     // Need real items to access `item.isOwner`
     for (const item of context.itemsToBestow) {
-      item.description = await foundry.applications.ux.TextEditor.enrichHTML(item.system.description, { secrets: item.isOwner ?? true });
+      item.description = await TextEditor.enrichHTML(item.system.description, { secrets: item.isOwner ?? true });
       if (!item.system.traits) item.system.traits = [];
       item.traitDesc = Array.from(item.system.traits.map(trait => _loc(`torgeternity.traits.${trait}`))).join(' / ');
     }
@@ -419,12 +422,12 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
 
     const isOwner = this.item.isOwner;
 
-    context.description = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.description, { secrets: isOwner });
-    context.prerequisites = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.prerequisites, { secrets: isOwner });
+    context.description = await TextEditor.enrichHTML(this.document.system.description, { secrets: isOwner });
+    context.prerequisites = await TextEditor.enrichHTML(this.document.system.prerequisites, { secrets: isOwner });
     if (Object.hasOwn(this.document.system, 'good')) {
-      context.enrichedStandard = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.standard, { secrets: isOwner });
-      context.enrichedGood = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.good, { secrets: isOwner });
-      context.enrichedOutstanding = await foundry.applications.ux.TextEditor.enrichHTML(this.document.system.outstanding, { secrets: isOwner });
+      context.enrichedStandard = await TextEditor.enrichHTML(this.document.system.standard, { secrets: isOwner });
+      context.enrichedGood = await TextEditor.enrichHTML(this.document.system.good, { secrets: isOwner });
+      context.enrichedOutstanding = await TextEditor.enrichHTML(this.document.system.outstanding, { secrets: isOwner });
     }
 
     context.hasAmmunition = !game.settings.get('torgeternity', 'ignoreAmmo') && this.document.actor?.itemTypes?.ammunition?.length > 0;
