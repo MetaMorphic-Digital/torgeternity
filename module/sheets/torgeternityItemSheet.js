@@ -138,6 +138,13 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
 
     if (this.tabGroups.primary === 'inheritance') {
       const itemsToBestow = Array.from(this.item.system.itemsToBestow);
+      if (item.compendium) {
+        itemdata._stats.duplicateSource = null;
+        itemdata._stats.compendiumSource = item.uuid;
+      } else {
+        itemdata._stats.duplicateSource = item.uuid;
+        itemdata._stats.compendiumSource = null;
+      }
       itemsToBestow.push(itemdata);
       return this.item.update({ 'system.itemsToBestow': itemsToBestow });
     } else if (this.tabGroups.primary === 'perkEnhancements') {

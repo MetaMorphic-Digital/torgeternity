@@ -7,7 +7,7 @@
 
 ## NEXT 14.8.2 - Validate Vehicle Occupants + Codex Link
 ### Improvements
-- New Hooks:
+- New Dev Hooks:
   - `torgTestDialogRolled(TestDialog, event, form, formData` after the user has pressed the ROLL button in the Test Dialog (return false to abort the operation).
   - `torgRenderSkillChat(test, origChatMessage)` when a test is about to be applied (return false to abort the operation).
   - The existing `preUpdateChatMessage` will receive the chat message which contains the test details in the `system` property.
@@ -17,6 +17,7 @@
 - Links Dialog:
   - Add a new Link to the Links dialog to open the Torg Codex at https://codex.torganized-play.org/
   - Restore icon for the Publisher link
+- Internal Inheritance improvement: store the UUID of the original item in _stats (duplicateSource/compendiumSource)
 
 ### Bug Fix
 - Trying to add an Actor to a Vehicle will now fail if the Actor has no adds in the required skill and the skill is not marked as allowing unskilled use.
