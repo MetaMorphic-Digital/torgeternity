@@ -33,6 +33,10 @@
             </div>
             <textarea name="system.enhancements.{{@index}}.description"
               class="pulp-description">{{description}}</textarea>
+            {{#if uuid}}
+              <!-- Hidden so that the uuid field is retained if the "taken" state is toggled.-->
+              <input class="hidden" name="system.enhancements.{{@index}}.uuid" value="{{uuid}}" />
+            {{/if}}
             {{#if uuidlink}}
               <p>{{{uuidlink}}}</p>
             {{/if}}
