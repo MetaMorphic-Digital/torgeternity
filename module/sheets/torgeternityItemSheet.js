@@ -358,26 +358,27 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
   static async #onRefreshBestow(event, button) {
     if (!this.isEditable) return;
 
-    const bestowedItems = this.item.system.itemsToBestow;
     const newItems = [];
     let packs;
-    for (const item of bestowedItems) {
+    for (const item of this.item.system.itemsToBestow) {
       let source;
       if (item._stats.compendiumSource)
         source = item._stats.compendiumSource;
       else if (item._stats.duplicateSource)
         source = item._stats.duplicateSource;
       else {
-        // Neither source selected, so lets go looking.
-        if (packs === undefined) {
-          packs = game.packs.filter(p => p.metadata.type === 'Item');
-        }
-        let found;
-        for (const pack of packs) {
-          const idx = pack.index.find(e => e.name === 'item.name');
-          if (idx) {
-            source = idx.uuid;
-            break;
+        // Neither source selected, so lets go looking (at least we have _id to match, rather than just name).
+        source = game.items.get(item._id);
+        if (!source) {
+          if (packs === undefined) {
+            packs = game.packs.filter(p => p.metadata.type === 'Item');
+          }
+          for (const pack of packs) {
+            const idx = pack.index.get(item._id);
+            if (idx) {
+              source = idx.uuid;
+              break;
+            }
           }
         }
       }

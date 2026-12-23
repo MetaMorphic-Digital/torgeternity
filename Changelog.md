@@ -14,10 +14,12 @@
   - Also:
     - Use `CONFIG.debug.hooks=true` to see which ones are fired and when.
     - Existing hooks might also be useful, such as `preRenderTestDialog`, `renderTestDialog` and `closeTestDialog`.
-- Links Dialog:
+- **Links Dialog**:
   - Add a new Link to the Links dialog to open the Torg Codex at https://codex.torganized-play.org/
   - Restore icon for the Publisher link
-- Internal Inheritance improvement: store the UUID of the original item in _stats (duplicateSource/compendiumSource)
+- **Internal Inheritance improvement**
+  - Store the UUID of the original item in _stats (duplicateSource/compendiumSource)
+  - Provide a **Refresh** button to replace the stored items with the latest version of the source items (for legacy items where the full UUID of the stored item isn't known, a search will be performed against Items in the world before checking all compendium packs).
 
 ### Bug Fix
 - Trying to add an Actor to a Vehicle will now fail if the Actor has no adds in the required skill and the skill is not marked as allowing unskilled use.
