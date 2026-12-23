@@ -3,6 +3,7 @@
 # Translations
 ```
       "openCodex": "Your browser will open a new tab to show the Torg Codex",
+      "refreshBestowHint": "Refresh the stored items from the original Items",
 ```
 
 ## 14.8.2 - Vehicle Crew, Refresh Bestowed Items, Codex Link
