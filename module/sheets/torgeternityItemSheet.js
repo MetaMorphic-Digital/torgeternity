@@ -29,6 +29,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       toggleTraitEdit: TorgeternityItemSheet.#onToggleTraitEdit,
       resetPoss: TorgeternityItemSheet.#onResetPoss,
       showImage: TorgeternityItemSheet.#onShowImage,
+      refreshBestow: TorgeternityItemSheet.#onRefreshBestow,
     },
   }
 
@@ -119,6 +120,19 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     }
   }
 
+  makeBestowable(item) {
+    const itemdata = item.toCompendium(/*pack*/ null, { keepId: true });
+    if (!itemdata) return itemdata;
+    if (item.compendium) {
+      itemdata._stats.duplicateSource = null;
+      itemdata._stats.compendiumSource = item.uuid;
+    } else {
+      itemdata._stats.duplicateSource = item.uuid;
+      itemdata._stats.compendiumSource = null;
+    }
+    return itemdata;
+  }
+
   async #onDropItem(item) {
     // Some special rules about dropping onto a Race item
     if (this.item.type === 'race') {
@@ -131,23 +145,17 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
         );
     }
 
-    // Add the dropped item to the list of bestowed items for this item
-    const itemdata = item.toCompendium(/*pack*/ null, { keepId: true });
-    if (!itemdata)
-      return ui.notifications.info(`Failed to convert ${item.name} into bestowed item`)
-
     if (this.tabGroups.primary === 'inheritance') {
+      // Add the dropped item to the list of bestowed items for this item
+      const itemdata = this.makeBestowable(item);
+      if (!itemdata)
+        return ui.notifications.info(`Failed to convert ${item.name} into bestowed item`)
       const itemsToBestow = Array.from(this.item.system.itemsToBestow);
-      if (item.compendium) {
-        itemdata._stats.duplicateSource = null;
-        itemdata._stats.compendiumSource = item.uuid;
-      } else {
-        itemdata._stats.duplicateSource = item.uuid;
-        itemdata._stats.compendiumSource = null;
-      }
       itemsToBestow.push(itemdata);
       return this.item.update({ 'system.itemsToBestow': itemsToBestow });
-    } else if (this.tabGroups.primary === 'perkEnhancements') {
+    }
+
+    if (this.tabGroups.primary === 'perkEnhancements') {
       const enhancements = Array.from(this.item.system.enhancements);
       // Remove HTML tags from the description
       const elem = document.createElement("DIV");
@@ -345,6 +353,47 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       }
     }
     this.item.update({ 'system.itemsToBestow': Array.from(bestowedItems) });
+  }
+
+  static async #onRefreshBestow(event, button) {
+    if (!this.isEditable) return;
+
+    const bestowedItems = this.item.system.itemsToBestow;
+    const newItems = [];
+    let packs;
+    for (const item of bestowedItems) {
+      let source;
+      if (item._stats.compendiumSource)
+        source = item._stats.compendiumSource;
+      else if (item._stats.duplicateSource)
+        source = item._stats.duplicateSource;
+      else {
+        // Neither source selected, so lets go looking.
+        if (packs === undefined) {
+          packs = game.packs.filter(p => p.metadata.type === 'Item');
+        }
+        let found;
+        for (const pack of packs) {
+          const idx = pack.index.find(e => e.name === 'item.name');
+          if (idx) {
+            source = idx.uuid;
+            break;
+          }
+        }
+      }
+      // Attempt to read actual object from the UUID
+      if (source) source = await fromUuid(source, { strict: false });
+      // Convert to the format for bestowed items
+      if (source) source = this.makeBestowable(source);
+      // Store final version
+      if (source)
+        newItems.push(source);
+      else {
+        newItems.push(item);
+        ui.notifications.info(`Not updating '${item.name}' since original does not exist`)
+      }
+    }
+    return this.item.update({ 'system.itemsToBestow': newItems });
   }
 
   /**

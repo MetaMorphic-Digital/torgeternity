@@ -4033,6 +4033,11 @@ document-embed .generalHeader {
   .window-content .bestowedItems {
     min-height: 200px;
     margin-top: 10px;
+
+    h2 .refreshBestow,
+    h2 .refreshBestow i {
+      font-size: smaller;
+    }
   }
 
   .window-content .asside {

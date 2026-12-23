@@ -12,7 +12,13 @@
       {{/with}}
     </ol>
   {{else}}
-    <h2>{{localize 'torgeternity.sheetLabels.bestowedItems'}}</h2>
+    <h2>{{localize 'torgeternity.sheetLabels.bestowedItems'}}
+      {{#if @root.canModifyBestow}}
+        <a class="refreshBestow" data-action="refreshBestow"
+          data-tooltip="{{localize 'torgeternity.sheetLabels.refreshBestowHint'}}"><i
+            class="fas fa-arrows-rotate"></i></a>
+      {{/if}}
+    </h2>
     <ol class="item-list">
       {{#each itemsToBestow as |item|}}
         <li class="item block" data-item-id="{{item._id}}">
