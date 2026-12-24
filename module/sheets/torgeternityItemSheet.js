@@ -391,7 +391,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
         newItems.push(source);
       else {
         newItems.push(item);
-        ui.notifications.info(`Not updating '${item.name}' since original does not exist`)
+        ui.notifications.info(_loc('torgeternity.sheetLabels.originalMissing', { name: item.name }))
       }
     }
     return this.item.update({ 'system.itemsToBestow': newItems });

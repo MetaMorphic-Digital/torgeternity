@@ -1220,6 +1220,7 @@
       "notes": "Notizen",
       "number": "Nummer",
       "operator": "Fahrzeuglenker:in",
+      "originalMissing": "Not updating '{name}' since original does not exist",
       "other": "Sonstige",
       "otherAttacks": "Sonstige Attacke",
       "otherModifiers": "Andere Modifikatoren",

@@ -1214,6 +1214,7 @@
       "notes": "Notes",
       "number": "Number",
       "operator": "Operator",
+      "originalMissing": "Not updating '{name}' since original does not exist",
       "other": "Other",
       "otherAttacks": "Other",
       "otherModifiers": "Other Modifiers",
