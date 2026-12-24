@@ -120,19 +120,6 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     }
   }
 
-  makeBestowable(item) {
-    const itemdata = item.toCompendium(/*pack*/ null, { keepId: true });
-    if (!itemdata) return itemdata;
-    if (item.compendium) {
-      itemdata._stats.duplicateSource = null;
-      itemdata._stats.compendiumSource = item.uuid;
-    } else {
-      itemdata._stats.duplicateSource = item.uuid;
-      itemdata._stats.compendiumSource = null;
-    }
-    return itemdata;
-  }
-
   async #onDropItem(item) {
     // Some special rules about dropping onto a Race item
     if (this.item.type === 'race') {
@@ -147,7 +134,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
 
     if (this.tabGroups.primary === 'inheritance') {
       // Add the dropped item to the list of bestowed items for this item
-      const itemdata = this.makeBestowable(item);
+      const itemdata = item.toBestowable();
       if (!itemdata)
         return ui.notifications.info(`Failed to convert ${item.name} into bestowed item`)
       const itemsToBestow = Array.from(this.item.system.itemsToBestow);
@@ -385,7 +372,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       // Attempt to read actual object from the UUID
       if (source) source = await fromUuid(source, { strict: false });
       // Convert to the format for bestowed items
-      if (source) source = this.makeBestowable(source);
+      if (source) source = source.toBestowable();
       // Store final version
       if (source)
         newItems.push(source);

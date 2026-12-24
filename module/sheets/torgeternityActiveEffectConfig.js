@@ -38,6 +38,7 @@ export default class TorgActiveEffectConfig extends foundry.applications.sheets.
       partContext.transferToClass = this.document.system.transferOnOutcome ? '' : 'hidden';
       partContext.applyOutcomeClass = this.document.system.transferOnOutcome ? 'hidden' : '';
       partContext.transferOutcomeClass = this.document.system.applyOnOutcome ? 'hidden' : '';
+      partContext.itemToBestow = this.document.system.itemsToBestow.first()?.name ?? '';
       // Don't show emanation settings if the AE came from a region.
       partContext.showEmanation = !this.document.origin?.includes('.RegionBehavior.');
       partContext.visibilities = Object.entries(CONST.REGION_VISIBILITY).reduce((arr, [key, value]) => {
@@ -92,9 +93,9 @@ export default class TorgActiveEffectConfig extends foundry.applications.sheets.
     const dropitem = await fromUuid(foundry.applications.ux.TextEditor.getDragEventData(event)?.uuid, { strict: false });
     if (!(dropitem instanceof foundry.documents.Item)) return;
     // Dropping a new item replaces a previous item
-    const data = dropitem.toCompendium(/*pack*/ null, { keepId: true });
-    if (!data) return ui.notifications.warn(`Failed to convert ${dropitem.name} into bestowable item`)
-    await this.document.update({ 'system.itemsToBestow': [data] });
+    const itemdata = dropitem.toBestowable();
+    if (!itemdata) return ui.notifications.warn(`Failed to convert ${dropitem.name} into bestowable item`)
+    await this.document.update({ 'system.itemsToBestow': [itemdata] });
   }
 
   static async #onItemDelete(event) {
