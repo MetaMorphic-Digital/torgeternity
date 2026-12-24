@@ -685,6 +685,8 @@ export default class TorgeternityActor extends foundry.documents.Actor {
 
   _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
     super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+    if (game.user.id !== userId) return;
+
     let deleteIds = [];
     let newItems = [];
     for (const doc of documents) {
