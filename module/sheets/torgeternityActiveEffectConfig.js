@@ -39,6 +39,7 @@ export default class TorgActiveEffectConfig extends foundry.applications.sheets.
       partContext.applyOutcomeClass = this.document.system.transferOnOutcome ? 'hidden' : '';
       partContext.transferOutcomeClass = this.document.system.applyOnOutcome ? 'hidden' : '';
       partContext.itemToBestow = this.document.system.itemsToBestow.first()?.name ?? '';
+      partContext.disableModifyBestow = !!this.document.parent;
       // Don't show emanation settings if the AE came from a region.
       partContext.showEmanation = !this.document.origin?.includes('.RegionBehavior.');
       partContext.visibilities = Object.entries(CONST.REGION_VISIBILITY).reduce((arr, [key, value]) => {
@@ -80,9 +81,10 @@ export default class TorgActiveEffectConfig extends foundry.applications.sheets.
 
   async _onRender(context, options) {
     // Do NOT use 'system.itemsToBestow' to avoid default sheet handling updating it.
+    // Don't allow modification when AE is on an Actor
     new foundry.applications.ux.DragDrop.implementation({
       dropSelector: "input[name='itemToBestow']",
-      permissions: { drop: () => this.isEditable },
+      permissions: { drop: () => this.isEditable && !(this.document.parent instanceof Actor) },
       callbacks: { drop: this._onDrop.bind(this) }
     }).bind(this.element);
 
