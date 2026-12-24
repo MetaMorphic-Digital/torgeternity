@@ -27,6 +27,7 @@
 - The skill/attribute fields of a DSR journal page are allowed to be blank.
 - Don't lose dropped Item link on a Perk Enhancement when any enhancement is modified/toggled.
 - Ensure name of Item to Bestow is displayed in the Active Effect field.
+- Active Effects with Inheritance Items will now correctly remove those Items from the parent Actor when the Active Effect is disabled.
 
 ## 14.8.1 - DSR updates
 - The DSR journal page can be set to **LIMITED** ownership for players, so that when a Player opens it they see ONLY the name of each step and the skill/attribute tests required for each step, and the total number of rounds available for the DSR. (This can be applied either at the journal level or for each individual page.)

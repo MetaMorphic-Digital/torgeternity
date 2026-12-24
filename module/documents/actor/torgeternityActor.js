@@ -635,27 +635,68 @@ export default class TorgeternityActor extends foundry.documents.Actor {
     return ActiveEffect.implementation.create(effect, { parent: this });
   }
 
+  /**
+   * 
+   * @param {*} newItems An existing array to be updated with new items to be added to the Actor
+   * @param {*} bestower The Item containing the items to bestow on the Actor
+   */
+  #addBestowedItems(newItems, bestower) {
+    for (const itemdata of bestower.system.itemsToBestow) {
+      const newitem = foundry.utils.duplicate(itemdata);
+      newitem.system.bestowedBy = bestower.id;
+      newItems.push(newitem);
+    }
+    if (bestower.system.itemsToBestow && !(bestower instanceof ActiveEffect)) {
+      // Blank out the itemsToBestow field on the item stored on this Actor, to reduce Actor size
+      bestower.update({ 'system.itemsToBestow': null })
+    }
+  }
+
+  /**
+   * 
+   * @param {*} ids The IDs of any items that were deleted/disabled on this Actor
+   */
+  #removeBestowedItems(ids) {
+    // See if any items were bestowed by the document being deleted.
+    const todelete = this.items.filter(item => item.system.bestowedBy && ids.includes(item.system.bestowedBy)).map(item => item.id);
+    if (todelete.length) this.deleteEmbeddedDocuments('Item', todelete);
+  }
+
   _onCreateDescendantDocuments(parent, collection, documents, data, options, userId) {
     super._onCreateDescendantDocuments(parent, collection, documents, data, options, userId);
     if (game.user.id !== userId) return;
 
     if (parent === this) {
       // The newly added item might bestow more Items automatically
-      let newitems = [];
+      let newItems = [];
       for (const bestower of documents) {
         if (!bestower.system?.itemsToBestow) continue;
-        for (const itemdata of bestower.system.itemsToBestow) {
-          const newitem = foundry.utils.duplicate(itemdata);
-          newitem.system.bestowedBy = bestower.id;
-          newitems.push(newitem);
-        }
-        if (bestower.system.itemsToBestow) {
-          // Blank out the itemsToBestow field on the item stored on this Actor, to reduce Actor size
-          bestower.update({ 'system.itemsToBestow': null })
+        this.#addBestowedItems(newItems, bestower);
+      }
+      if (newItems.length) this.createEmbeddedDocuments('Item', newItems);
+    }
+  }
+
+  _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
+    super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
+    console.log(this, '_onUpdateDescendantDocuments', documents, changes);
+    let deleteIds = [];
+    let newItems = [];
+    for (const doc of documents) {
+      if (doc instanceof ActiveEffect && doc.system.itemsToBestow?.size) {
+        // If active state of AE has changed, then add/remove the bestowed items accordingly
+        const wasActive = !!this.items.find(it => it.system.bestowedBy === doc.id);
+        if (doc.active !== wasActive) {
+          if (doc.active) {
+            this.#addBestowedItems(newItems, doc);
+          } else {
+            deleteIds.push(doc._id);
+          }
         }
       }
-      if (newitems.length) this.createEmbeddedDocuments('Item', newitems);
     }
+    if (newItems.length) this.createEmbeddedDocuments('Item', newItems);
+    if (deleteIds.length) this.#removeBestowedItems(deleteIds);
   }
 
   /**
@@ -681,8 +722,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
     }
     if (parent === this) {
       // See if any items were bestowed by the document being deleted.
-      const todelete = this.items.filter(item => item.system.bestowedBy && ids.includes(item.system.bestowedBy)).map(item => item.id);
-      if (todelete.length) this.deleteEmbeddedDocuments('Item', todelete);
+      this.#removeBestowedItems(ids);
     }
   }
 

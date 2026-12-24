@@ -17,7 +17,7 @@ export class BaseItemData extends foundry.abstract.TypeDataModel {
       description: new fields.HTMLField({ initial: '', textSearch: true }),
       traits: newTraitsField(itemType),
       axioms: makeAxiomsField(),
-      itemsToBestow: new fields.SetField(new fields.JSONField),  // id of other items added/removed with this Item
+      itemsToBestow: new fields.SetField(new fields.JSONField),  // contents of other Items bestowed by this item
       bestowedBy: new fields.DocumentIdField(),  // the id of the other item that automatically added this Item
       attuned: new fields.BooleanField({ initial: false })
     };
