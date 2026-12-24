@@ -672,6 +672,12 @@ export default class TorgeternityActor extends foundry.documents.Actor {
       for (const bestower of documents) {
         if (!bestower.system?.itemsToBestow) continue;
         this.#addBestowedItems(newItems, bestower);
+        // Also check AEs that might be transferring to the Actor
+        for (const effect of bestower.effects) {
+          if (effect.active && effect.transfer && effect.system.itemsToBestow) {
+            this.#addBestowedItems(newItems, effect);
+          }
+        }
       }
       if (newItems.length) this.createEmbeddedDocuments('Item', newItems);
     }
@@ -684,6 +690,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
     for (const doc of documents) {
       if (doc instanceof ActiveEffect && doc.system.itemsToBestow?.size) {
         // If active state of AE has changed, then add/remove the bestowed items accordingly
+        // (we don't know the old state of the AE, so look for an item that might have been bestowed by it)
         const wasActive = !!this.items.find(it => it.system.bestowedBy === doc.id);
         if (doc.active !== wasActive) {
           if (doc.active) {
@@ -721,7 +728,12 @@ export default class TorgeternityActor extends foundry.documents.Actor {
     }
     if (parent === this) {
       // See if any items were bestowed by the document being deleted.
-      this.#removeBestowedItems(ids);
+      const removeIds = Array.from(ids);
+      // Maybe an effect on the item had bestowed some items
+      for (const doc of documents)
+        for (const effect of doc.effects)
+          removeIds.push(effect.id);
+      if (removeIds.length) this.#removeBestowedItems(removeIds);
     }
   }
 
