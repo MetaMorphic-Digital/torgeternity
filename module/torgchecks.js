@@ -27,6 +27,8 @@ export async function renderSkillChat(test, origChatMessage) {
 
   if (CONFIG.debug.torgtestrender) console.debug('renderSkillChat', test);
 
+  if (Hooks.call('torgRenderSkillChat', test, origChatMessage) === false) return;
+
   const dicerolled = test.dicerolled ? test.dicerolled : test.diceroll ? [test.diceroll] : [];
 
   for (const [key, value] of Object.entries(test)) {

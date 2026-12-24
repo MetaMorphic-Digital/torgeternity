@@ -392,6 +392,22 @@ export default class TorgeternityItem extends foundry.documents.Item {
     if (!this.parent) return null;
     return this.isContradiction(this.parent.system.axioms);
   }
+
+  /**
+   * @returns {Object} An object that can be stored in Item#itemsToBestow
+   */
+  toBestowable() {
+    const itemdata = this.toCompendium(/*pack*/ null, { keepId: true });
+    if (!itemdata) return itemdata;
+    if (this.compendium) {
+      itemdata._stats.duplicateSource = null;
+      itemdata._stats.compendiumSource = this.uuid;
+    } else {
+      itemdata._stats.duplicateSource = this.uuid;
+      itemdata._stats.compendiumSource = null;
+    }
+    return itemdata;
+  }
 }
 
 /**

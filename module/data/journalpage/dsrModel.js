@@ -4,10 +4,10 @@ function stepField() {
   return new fields.SchemaField({
     title: new fields.StringField(),
     description: new fields.HTMLField(),
-    test1skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills }),
-    test1dn: new fields.NumberField({ integer: true }),
-    test2skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills }),
-    test2dn: new fields.NumberField({ integer: true }),
+    test1skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills, blank: true }),
+    test1dn: new fields.NumberField({ integer: true, required: false }),
+    test2skill: new fields.StringField({ choices: CONFIG.torgeternity.attributeSkills, blank: true }),
+    test2dn: new fields.NumberField({ integer: true, required: false }),
   });
 }
 

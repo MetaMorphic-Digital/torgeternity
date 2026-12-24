@@ -7,10 +7,10 @@
     <label
       for="{{rootId}}-system.itemsToBestow">{{localize 'torgeternity.activeEffect.FIELDS.itemsToBestow.label'}}</label>
     <div class="form-fields">
-      <input type="text" name="itemToBestow" value="{{source.system.itemsToBestow.0.name}}" readonly
+      <input type="text" name="itemToBestow" value="{{itemToBestow}}" readonly
         id="{{rootId}}-system.itemsToBestow">
       <a class="item-control item-delete" style="flex: 0" data-action="itemDelete"
-        {{disabled (or (not @root.editable) item.system.bestowedBy)}}
+        {{disabled (or (not @root.editable) item.system.bestowedBy @root.disableModifyBestow)}}
         data-tooltip="{{localize 'torgeternity.iconeTitles.delete'}}">
         <i class="fas fa-trash"></i>
       </a>

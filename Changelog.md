@@ -1,5 +1,35 @@
 # TORG Eternity Changelog
 
+# Translations
+```
+      "openCodex": "Your browser will open a new tab to show the Torg Codex",
+      "refreshBestowHint": "Refresh the stored items from the original Items",
+```
+
+## 14.8.2 - Vehicle Crew, Refresh Bestowed Items, Codex Link
+### Improvements
+- New Dev Hooks:
+  - `torgTestDialogRolled(TestDialog, event, form, formData` after the user has pressed the ROLL button in the Test Dialog (return false to abort the operation).
+  - `torgRenderSkillChat(test, origChatMessage)` when a test is about to be applied (return false to abort the operation).
+  - The existing `preUpdateChatMessage` will receive the chat message which contains the test details in the `system` property.
+  - Also:
+    - Use `CONFIG.debug.hooks=true` to see which ones are fired and when.
+    - Existing hooks might also be useful, such as `preRenderTestDialog`, `renderTestDialog` and `closeTestDialog`.
+- **Links Dialog**:
+  - Add a new Link to the Links dialog to open the Torg Codex at https://codex.torganized-play.org/
+  - Restore icon for the Publisher link
+- **Internal Inheritance improvement**
+  - Store the UUID of the original item in _stats (duplicateSource/compendiumSource)
+  - Provide a **Refresh** button to replace the stored items with the latest version of the source items (for legacy items where the full UUID of the stored item isn't known, a search will be performed against Items in the world before checking all compendium packs).
+
+### Bug Fix
+- Trying to add an Actor to a Vehicle will now fail if the Actor has no adds in the required skill and the skill is not marked as allowing unskilled use.
+- The skill/attribute fields of a DSR journal page are allowed to be blank.
+- Don't lose dropped Item link on a Perk Enhancement when any enhancement is modified/toggled.
+- Ensure name of "Item to Bestow" is displayed in the Active Effect field.
+- Try to ensure that all "Item to Bestow" on AEs on nested items are also added/removed from the Actor correctly.
+- Active Effects with Inheritance Items will now correctly remove those Items from the parent Actor when the Active Effect is disabled.
+
 ## 14.8.1 - DSR updates
 - The DSR journal page can be set to **LIMITED** ownership for players, so that when a Player opens it they see ONLY the name of each step and the skill/attribute tests required for each step, and the total number of rounds available for the DSR. (This can be applied either at the journal level or for each individual page.)
 - Prevent non-GM users from having an editable remaining rounds field (it generates an error if the user tries to submit the change).

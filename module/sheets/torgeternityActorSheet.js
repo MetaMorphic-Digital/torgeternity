@@ -635,8 +635,8 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
     const target = event.target;
     if (target.closest('.vehicle-operator')) {
       // dropped document = driver
-      const skillValue = actor?.system?.skills[this.actor.system.type.toLowerCase() + 'Vehicles']?.value ?? 0;
-      if (skillValue === 0) {
+      const skill = actor?.system?.skills[this.actor.system.type.toLowerCase() + 'Vehicles'];
+      if (!(skill?.unskilledUse || skill?.adds)) {
         ui.notifications.warn(_loc('torgeternity.notifications.noCapacity', { a: actor.name }));
         return null;
       }
@@ -645,8 +645,8 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
       // Check for gunner
       const weapon = this.actor.items.get(target.closest('li.vehicle-weapon-list')?.dataset?.itemId);
       if (weapon) {
-        const skillValue = actor?.system?.skills[weapon.system.attackWith]?.value ?? 0;
-        if (skillValue === 0) {
+        const skill = actor?.system?.skills[weapon.system.attackWith];
+        if (!(skill?.unskilledUse || skill?.adds)) {
           ui.notifications.warn(_loc('torgeternity.notifications.noCapacity', { a: actor.name }));
           return null;
         }

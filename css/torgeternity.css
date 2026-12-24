@@ -4033,6 +4033,11 @@ document-embed .generalHeader {
   .window-content .bestowedItems {
     min-height: 200px;
     margin-top: 10px;
+
+    h2 .refreshBestow,
+    h2 .refreshBestow i {
+      font-size: smaller;
+    }
   }
 
   .window-content .asside {
@@ -4868,8 +4873,12 @@ dialog.externalLinks {
     font-size: 24px;
   }
 
-  button.publisher i {
-    src: 'systems/torgeternity/images/ulissesLogo.webp'
+  button[data-action="publisher"] i {
+    background-image: url('../images/ulissesLogo.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 1em;
+    width: 3em;
   }
 }
 
