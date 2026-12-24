@@ -673,7 +673,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
         if (!bestower.system?.itemsToBestow) continue;
         this.#addBestowedItems(newItems, bestower);
         // Also check AEs that might be transferring to the Actor
-        for (const effect of bestower.effects) {
+        for (const effect of bestower.effects ?? []) {
           if (effect.active && effect.transfer && effect.system.itemsToBestow) {
             this.#addBestowedItems(newItems, effect);
           }
@@ -733,7 +733,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
       const removeIds = Array.from(ids);
       // Maybe an effect on the item had bestowed some items
       for (const doc of documents)
-        for (const effect of doc.effects)
+        for (const effect of doc.effects ?? [])
           removeIds.push(effect.id);
       if (removeIds.length) this.#removeBestowedItems(removeIds);
     }
