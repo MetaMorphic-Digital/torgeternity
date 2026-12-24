@@ -6,9 +6,13 @@
       "refreshBestowHint": "Refresh the stored items from the original Items",
 ```
 
+## 14.8.3
+### Bug Fixes
+- Avoid error when adding/deleting Active Effect on an Actor.
+
 ## 14.8.2 - Vehicle Crew, Refresh Bestowed Items, Codex Link
 ### Improvements
-- New Dev Hooks:
+- **New Dev Hooks**:
   - `torgTestDialogRolled(TestDialog, event, form, formData` after the user has pressed the ROLL button in the Test Dialog (return false to abort the operation).
   - `torgRenderSkillChat(test, origChatMessage)` when a test is about to be applied (return false to abort the operation).
   - The existing `preUpdateChatMessage` will receive the chat message which contains the test details in the `system` property.
