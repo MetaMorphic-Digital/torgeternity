@@ -143,7 +143,7 @@ export class TorgApplyEffectRegionBehaviorType extends foundry.data.regionBehavi
   #getEffectsToCreate(actor, effects) {
     const toCreate = [];
     for (const effect of effects) {
-      const data = effect.toObject();
+      const data = effect.copyForTransfer(null, true);    // TORG CHANGE: DON'T TRANSFER EMANATION RADIUS !!!
       delete data._id;
       if (effect.compendium) {
         data._stats.duplicateSource = null;
