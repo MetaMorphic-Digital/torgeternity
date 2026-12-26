@@ -50,7 +50,7 @@ export class TorgApplyEffectRegionBehaviorType extends foundry.data.regionBehavi
     // TORG FINISH
 
     const resumeMovement = movement ? token.pauseMovement() : undefined;
-    const effects = await Promise.all(this.effects.map(fromUuid));
+    const effects = (await Promise.all(this.effects.map(fromUuid))).filter(uuid => !!uuid);
     const toCreate = this.#getEffectsToCreate(actor, effects);
     if (toCreate.length) await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
     await resumeMovement?.();
@@ -143,7 +143,7 @@ export class TorgApplyEffectRegionBehaviorType extends foundry.data.regionBehavi
   #getEffectsToCreate(actor, effects) {
     const toCreate = [];
     for (const effect of effects) {
-      const data = effect.toObject();
+      const data = effect.copyForTransfer(null, true);    // TORG CHANGE: DON'T TRANSFER EMANATION RADIUS !!!
       delete data._id;
       if (effect.compendium) {
         data._stats.duplicateSource = null;
