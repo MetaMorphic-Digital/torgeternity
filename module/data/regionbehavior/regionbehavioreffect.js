@@ -50,7 +50,7 @@ export class TorgApplyEffectRegionBehaviorType extends foundry.data.regionBehavi
     // TORG FINISH
 
     const resumeMovement = movement ? token.pauseMovement() : undefined;
-    const effects = await Promise.all(this.effects.map(fromUuid));
+    const effects = (await Promise.all(this.effects.map(fromUuid))).filter(uuid => !!uuid);
     const toCreate = this.#getEffectsToCreate(actor, effects);
     if (toCreate.length) await actor.createEmbeddedDocuments("ActiveEffect", toCreate);
     await resumeMovement?.();
