@@ -492,14 +492,14 @@ function InlineDamageEnricher(match, options) {
 
 async function _onClickInlineDamage(event) {
   event.stopPropagation();
-  const target = event.target.closest('a.torg-inline-damage');
-  const dataset = event.target.dataset;
-  sanitizeNumbers(dataset);
-
   // Firstly check for clicking on the "post to chat" button
   if (event.target.dataset.original) {
     return ChatMessage.implementation.create({ content: event.target.dataset.original })
   }
+
+  const target = event.target.closest('a.torg-inline-damage');
+  const dataset = { ...target.dataset };  // DOMStringMap: immutable
+  sanitizeNumbers(dataset);
 
   // Firstly check for clicking on the "post to chat" button
   const actors = getActors();
