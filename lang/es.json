@@ -1255,7 +1255,7 @@
       "reconnect": "Reconectar",
       "reconnectTooltip": "Eliminar estado Desconectado",
       "refreshBestowHint": "Refrescar los objetos almacenados a partir de los objetos originales",
-      "refreshHint": "Refresh this item's details to match the original source Item",
+      "refreshHint": "Refrescar los detalles de este objeto para que coincidan con el objeto de la fuente original",
       "removeGunner": "Elimina a este artillero de esta arma",
       "removeOperator": "Elimina al operador de este vehículo",
       "return": "Retornar",

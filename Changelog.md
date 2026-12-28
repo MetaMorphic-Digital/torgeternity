@@ -1,13 +1,15 @@
 # TORG Eternity Changelog
 
 
-## NEXT
+## 14.9.0 - Refresh Items & Editable Inheritance
 ### Improvements
-- **Inheritance**
-  - The **Inheritance tab of Items and the "Item to Bestow" of Active Effects can now be edited when on an Actor, and the change will update the Actor accordingly.
-  - Items with Inheritance items can now be dragged between Actors and the inherited Items will be added to the destination Actor correctly.
 - **Refresh Item**
   - Provide a button on Items on an Actor to update the item to the latest version available in the world or compendium (whever the Item was originally dragged from).
+  - Items already on Actors will not have the link to the source Item if the item was dragged from the sidebar (so the refresh button is not available), but will have the correct link if dragged from a compendium.
+- **Inheritance**
+  - The Inheritance tab of Items and the "Item to Bestow" of Active Effects can now be edited when on an Actor, and the change will update the Actor accordingly.
+  - Items with Inheritance items can now be dragged between Actors and the inherited Items will be added to the destination Actor correctly.
+  - A separate **Refresh** button is available in the Inheritance tab to update the stored item data for the Inheritance items.
 ### Bug Fixes
 - The `@Damage` modifier can once again allow a negative number of wounds and/or shock to allow healing to occur.
 

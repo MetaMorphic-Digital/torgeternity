@@ -1249,7 +1249,7 @@
       "reconnect": "Reconnect",
       "reconnectTooltip": "Remove Disconnected condition",
       "refreshBestowHint": "Refresh the stored items from the original Items",
-      "refreshHint": "Refresh this item's details to match the original source Item",
+      "refreshHint": "Restore item's details according to original source item",
       "removeGunner": "Remove this gunner from this weapon",
       "removeOperator": "Remove the operator from the vehicle",
       "return": "Return",
