@@ -1,14 +1,29 @@
 # TORG Eternity Changelog
 
-# Translations
-```
-      "openCodex": "Your browser will open a new tab to show the Torg Codex",
-      "refreshBestowHint": "Refresh the stored items from the original Items",
-```
+
+## NEXT
+### Improvements
+- The Inheritance tab of Items and the "Item to Bestow" of Active Effects can now be edited when on an Actor, and the change will update the Actor accordingly.
+  - Items with Inheritance items can now be dragged between Actors and the inherited Items will be added to the destination Actor correctly.
+### Bug Fixes
+- The `@Damage` modifier can once again allow a negative number of wounds and/or shock to allow healing to occur.
+
+## 14.8.5 - `@Damage` enricher fixed
+- A recent change to the Chromium engine broke the `@Damage` enricher. This has now been fixed (in FVTT, not Chromium!)
+
+## 14.8.4 - Fix Auras transferring themselves as another aura
+### Bug Fixes
+- Prevent transferred effects from becoming their own aura (broken since 14.7.2)
 
 ## 14.8.3
 ### Bug Fixes
 - Avoid error when adding/deleting Active Effect on an Actor.
+- Drag/Drop Items with Inheritance items between Actors now correctly adds the Inheritance items to the destination Actor.
+- An Active Effect emanation will no longer transfer itself as another Aura on the destination.
+
+### TO TEST
+- AEs which are used in an Aura, rather than applied immediately to an Actor (transfer === false when parent !== this)
+- Does the AE code need to be in onCreateDescendent - yes
 
 ## 14.8.2 - Vehicle Crew, Refresh Bestowed Items, Codex Link
 ### Improvements

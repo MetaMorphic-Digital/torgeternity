@@ -448,20 +448,13 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     }
 
     // Once copied to an Actor, `item.system.itemsToBestow` is empty.
-    context.itemsToBestow = (context.item.parent instanceof foundry.documents.Actor)
-      ? context.item.parent.items.filter(item => item.system.bestowedBy === context.item.id)
-      : context.item.system.itemsToBestow;
+    context.itemsToBestow = Array.from(context.item.system.itemsToBestow);
     // Need real items to access `item.isOwner`
     for (const item of context.itemsToBestow) {
       item.description = await TextEditor.enrichHTML(item.system.description, { secrets: item.isOwner ?? true });
       if (!item.system.traits) item.system.traits = [];
       item.traitDesc = Array.from(item.system.traits.map(trait => _loc(`torgeternity.traits.${trait}`))).join(' / ');
     }
-    context.itemsToBestow = Array.from(context.itemsToBestow);
-    // Can the user modify the list of bestowed items on this item?
-    // (not if the item is already on an actor.)
-    context.canModifyBestow = !(this.item.parent instanceof foundry.documents.Actor);
-
     context.config = CONFIG.torgeternity;
 
     const isOwner = this.item.isOwner;

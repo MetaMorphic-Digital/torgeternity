@@ -402,12 +402,16 @@ export default class TorgeternityActor extends foundry.documents.Actor {
     // Possibly modify by any AEs on the base Actor
     // No clamping of values
     if (shock && this.type !== 'vehicle') {
-      const newvalue = this.system.shock.value + Math.max(0, shock + this.system.defenses.shock.mod);
+      // shock < 0 ==> healing, so don't reduce by shock.mod
+      if (shock > 0) shock = Math.max(0, shock + this.system.defenses.shock.mod);
+      const newvalue = this.system.shock.value + shock;
       if (newvalue > this.system.shock.max) result.shockExceeded = true;
       updates['system.shock.value'] = newvalue;
     }
     if (wounds) {
-      const newvalue = this.system.wounds.value + Math.max(0, wounds + this.system.defenses.wounds.mod);
+      // wounds < 0 ==> healing, so don't reduce by wounds mod
+      if (wounds > 0) wounds = Math.max(0, wounds + this.system.defenses.wounds.mod);
+      const newvalue = this.system.wounds.value + wounds;
       if (newvalue > this.system.wounds.max) result.woundsExceeded = true;
       updates['system.wounds.value'] = newvalue;
     }
@@ -639,16 +643,14 @@ export default class TorgeternityActor extends foundry.documents.Actor {
    * 
    * @param {*} newItems An existing array to be updated with new items to be added to the Actor
    * @param {*} bestower The Item containing the items to bestow on the Actor
+   * @param {Array(id)} excludeIds the ids in `bestower.system.itemsToBestow` which should NOT be added to `newItems`
    */
-  #addBestowedItems(newItems, bestower) {
+  #addBestowedItems(newItems, bestower, excludeIds = []) {
     for (const itemdata of bestower.system.itemsToBestow) {
+      if (excludeIds.includes(itemdata._id)) continue;
       const newitem = foundry.utils.duplicate(itemdata);
       newitem.system.bestowedBy = bestower.id;
       newItems.push(newitem);
-    }
-    if (bestower.system.itemsToBestow && !(bestower instanceof ActiveEffect)) {
-      // Blank out the itemsToBestow field on the item stored on this Actor, to reduce Actor size
-      bestower.update({ 'system.itemsToBestow': null })
     }
   }
 
@@ -686,25 +688,97 @@ export default class TorgeternityActor extends foundry.documents.Actor {
   _onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId) {
     super._onUpdateDescendantDocuments(parent, collection, documents, changes, options, userId);
     if (game.user.id !== userId) return;
+    //console.log('_onUpdateDescendantDocuments', this.name, documents.map(doc => doc.name));
 
-    let deleteIds = [];
-    let newItems = [];
-    for (const doc of documents) {
-      if (doc instanceof ActiveEffect && doc.system.itemsToBestow?.size) {
-        // If active state of AE has changed, then add/remove the bestowed items accordingly
-        // (we don't know the old state of the AE, so look for an item that might have been bestowed by it)
-        const wasActive = !!this.items.find(it => it.system.bestowedBy === doc.id);
-        if (doc.active !== wasActive) {
-          if (doc.active) {
-            this.#addBestowedItems(newItems, doc);
-          } else {
-            deleteIds.push(doc._id);
+    let toDelete = [];
+    let toUpdate = [];
+    let toCreate = [];
+    if (collection === 'effects') {
+      for (let i = 0; i < documents.length; i++) {
+        const effect = documents[i];
+        const change = changes[i];
+        const bestowedIds = this.items.filter(item => item.system.bestowedBy === effect._id).map(item => item.id);
+        const wasActive = !!bestowedIds?.length;
+        const isActive = effect.active;
+        if (foundry.utils.hasProperty(change.system, "itemsToBestow")) {
+          // The list of bestowed items has changed, so REMOVE all items previously bestowed
+          // and ADD the items that are not on the effect.
+          // (Editing the AE shouldn't happen in a regular game session, so don't worry that
+          //  we might REMOVE and immediately ADD again the same item.)
+          toDelete.push(...bestowedIds);
+          if (isActive)
+            this.#addBestowedItems(toCreate, effect);
+        } else if (isActive !== wasActive) {
+          // If active state of AE has changed, then add/remove the bestowed items accordingly
+          // (we don't know the old state of the AE, so look for an item that might have been bestowed by it)
+          if (isActive)
+            this.#addBestowedItems(toCreate, effect);
+          else
+            toDelete.push(...bestowedIds);
+        }
+      }
+    } else if (collection === 'items') {
+      for (let i = 0; i < documents.length; i++) {
+        const change = changes[i];
+        if (foundry.utils.hasProperty(change.system, 'itemsToBestow')) {
+          const item = documents[i];
+          const oldItems = this.items.filter(it => it.system.bestowedBy === item.id);
+          const toBestow = Array.from(item.system.itemsToBestow);
+          // IDs in oldItems don't match IDs in bestowed, so check for matching compendiumSource/duplicateSource
+          const newSource = toBestow.map(it => it._stats.compendiumSource ?? it._stats.duplicateSource);
+          toDelete.push(...oldItems.filter(it => !newSource.includes(it._stats.compendiumSource ?? it._stats.duplicateSource)));
+
+          // Update must use ID of the oldItems, not from bestowed
+          const excludeIds = [];
+          for (const bestowedItem of toBestow) {
+            const currentItem = oldItems.find(it =>
+              bestowedItem._stats.compendiumSource === it._stats.compendiumSource &&
+              bestowedItem._stats.duplicateSource === it._stats.duplicateSource);
+            if (currentItem) {
+              // Keep old ID, and system.bestowedBy, and replace the rest
+              delete bestowedItem.system.bestowedBy;
+              // maybe also equipped
+              toUpdate.push({
+                ...bestowedItem,
+                _id: currentItem._id,
+              });
+              excludeIds.push(bestowedItem._id);
+            }
           }
+
+          this.#addBestowedItems(toCreate, item, excludeIds);
         }
       }
     }
-    if (newItems.length) this.createEmbeddedDocuments('Item', newItems);
-    if (deleteIds.length) this.#removeBestowedItems(deleteIds);
+
+    // Build a single operation to do ALL or NONE
+    let operations = [];
+    if (toCreate.length) {
+      operations.push({
+        action: "create",
+        documentName: "Item",
+        parent: this,
+        data: toCreate,
+        //keepId: true
+      })
+    }
+    if (toUpdate.length) {
+      operations.push({
+        action: "update",
+        documentName: "Item",
+        parent: this,
+        updates: toUpdate,
+      })
+    }
+    if (toDelete.length) {
+      operations.push({
+        action: "delete",
+        documentName: "Item",
+        parent: this,
+        ids: toDelete,
+      })
+    }
+    if (operations.length) foundry.documents.modifyBatch(operations);
   }
 
   /**
@@ -722,6 +796,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
   _onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId) {
     super._onDeleteDescendantDocuments(parent, collection, documents, ids, options, userId);
     if (game.user.id !== userId) return;
+    //console.log('_onDeleteDescendantDocuments', this.name, documents.map(doc => doc.name));
 
     if (collection === 'effects') {
       // If 'concentration' is being cancelled, then delete any effects from other Actors which are being supported by that concentration.
@@ -729,12 +804,13 @@ export default class TorgeternityActor extends foundry.documents.Actor {
       if (concIds.length) this.deleteConcentration(concIds);
     }
     if (parent === this) {
-      // See if any items were bestowed by the document being deleted.
+      // See if any items were bestowed by the document (Item or ActiveEffect) being deleted.
       const removeIds = Array.from(ids);
       // Maybe an effect on the item had bestowed some items
       for (const doc of documents)
         for (const effect of doc.effects ?? [])
-          removeIds.push(effect.id);
+          if (effect.active)
+            removeIds.push(effect.id);
       if (removeIds.length) this.#removeBestowedItems(removeIds);
     }
   }

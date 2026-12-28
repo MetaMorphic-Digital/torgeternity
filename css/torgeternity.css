@@ -5043,6 +5043,12 @@ form.active-effect-config {
       flex: 4;
     }
   }
+
+  div.itemToBestow {
+    [disabled] {
+      color: gray;
+    }
+  }
 }
 
 .hands-manager {
