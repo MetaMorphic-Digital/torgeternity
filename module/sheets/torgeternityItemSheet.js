@@ -470,7 +470,6 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       }
     }
 
-    // Once copied to an Actor, `item.system.itemsToBestow` is empty.
     context.itemsToBestow = Array.from(context.item.system.itemsToBestow);
     // Need real items to access `item.isOwner`
     for (const item of context.itemsToBestow) {
