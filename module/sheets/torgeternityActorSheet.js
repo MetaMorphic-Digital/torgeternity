@@ -492,14 +492,31 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
     }
   }
 
+  /**
+   * Invoke 'super._onDropItem' then if the item is from game.items set _stats.duplicateSource (for refresh purposes)
+   * @param {*} event 
+   * @param {*} item 
+   * @returns 
+   */
+  async superOnDrop(event, item) {
+    let newitem = await super._onDropItem(event, item);
+    if (item.collection === game.items) {
+      await newitem.update({
+        '_stats.compendiumSource': null,
+        '_stats.duplicateSource': item.uuid,
+      });
+    }
+    return newitem;
+  }
+
   /** @inheritdoc */
   async _onDropItem(event, item) {
     const actor = this.actor;
-    if (!actor.isOwner) return super._onDropItem(event, item);
+    if (!actor.isOwner) return this.superOnDrop(event, item);
 
     // If the actor is the same, call the parent method, which will eventually call the sort instead
     if (this.actor.uuid === item.parent?.uuid) {
-      return super._onDropItem(event, item);
+      return this.superOnDrop(event, item);
     }
 
     // Maybe dropping currency, so merge with existing (if any)
@@ -510,7 +527,7 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
         return item;
       }
       // not found, so drop the new item onto the actor
-      return super._onDropItem(event, item);
+      return this.superOnDrop(event, item);
     }
 
     // Maybe dropping an item with a price, so reduce currency
@@ -549,7 +566,7 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
               if (!choice) return null;  // selection aborted
               if (choice === 'free') {
                 // No cost, so add the item to the actor.
-                return super._onDropItem(event, item);
+                return this.superOnDrop(event, item);
               }
               currency = actor.items.get(choice);
             }
@@ -572,7 +589,7 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
         }
         if (currency) {
           // It appears that 'await currency.update' prevents super._onDrop from working
-          await super._onDropItem(event, item);
+          await this.superOnDrop(event, item);
           ChatMessage.implementation.create({
             speaker: ChatMessage.implementation.getSpeaker({ actor }),
             content: _loc('torgeternity.chatText.itemPurchase', {
@@ -588,7 +605,7 @@ export default class TorgeternityActorSheet extends foundry.applications.api.Han
     }
 
     if (actor.type !== 'stormknight' || item.type !== 'race')
-      return super._onDropItem(event, item);
+      return this.superOnDrop(event, item);
 
     // Check for dropping race onto SK
     await this.deleteRace();

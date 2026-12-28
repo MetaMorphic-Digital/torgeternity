@@ -29,6 +29,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       toggleTraitEdit: TorgeternityItemSheet.#onToggleTraitEdit,
       resetPoss: TorgeternityItemSheet.#onResetPoss,
       showImage: TorgeternityItemSheet.#onShowImage,
+      refresh: TorgeternityItemSheet.#onRefresh,
       refreshBestow: TorgeternityItemSheet.#onRefreshBestow,
     },
   }
@@ -342,6 +343,25 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     this.item.update({ 'system.itemsToBestow': Array.from(bestowedItems) });
   }
 
+  static async #onRefresh(event, button) {
+    if (!this.isEditable || this.item.system.bestowedBy) return;
+    const uuid = button.dataset.uuid;
+    const itemdata = (await fromUuid(uuid, { strict: false }))?.toObject();
+    if (itemdata) {
+      // Certain fields should NOT be part of the update.
+      delete itemdata._stats;
+      delete itemdata._id;
+      delete itemdata.folder;
+      delete itemdata.ownership;
+      delete itemdata.sort;
+      delete itemdata.system.bestowedBy;
+      delete itemdata.system.quantity;
+      delete itemdata.system.attuned;
+      delete itemdata.system.equipped;
+      this.item.update(itemdata)
+    }
+  }
+
   static async #onRefreshBestow(event, button) {
     if (!this.isEditable) return;
 
@@ -438,6 +458,9 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     context.typeLabel = _loc(CONFIG.Item.typeLabels[context.document.type]);
     const best = context.item.system.bestowedBy
     context.bestowingItem = best ? context.item.parent?.items.get(best) : null;
+    context.canRefresh =
+      context.refreshUuid = (this.isEditable && !this.item.system.bestowedBy) ?
+        (this.item._stats.compendiumSource ?? this.item._stats.duplicateSource) : null;
 
     if (context.item.system.enhancements) {
       for (const enhance of context.item.system.enhancements) {
@@ -447,21 +470,13 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       }
     }
 
-    // Once copied to an Actor, `item.system.itemsToBestow` is empty.
-    context.itemsToBestow = (context.item.parent instanceof foundry.documents.Actor)
-      ? context.item.parent.items.filter(item => item.system.bestowedBy === context.item.id)
-      : context.item.system.itemsToBestow;
+    context.itemsToBestow = Array.from(context.item.system.itemsToBestow);
     // Need real items to access `item.isOwner`
     for (const item of context.itemsToBestow) {
       item.description = await TextEditor.enrichHTML(item.system.description, { secrets: item.isOwner ?? true });
       if (!item.system.traits) item.system.traits = [];
       item.traitDesc = Array.from(item.system.traits.map(trait => _loc(`torgeternity.traits.${trait}`))).join(' / ');
     }
-    context.itemsToBestow = Array.from(context.itemsToBestow);
-    // Can the user modify the list of bestowed items on this item?
-    // (not if the item is already on an actor.)
-    context.canModifyBestow = !(this.item.parent instanceof foundry.documents.Actor);
-
     context.config = CONFIG.torgeternity;
 
     const isOwner = this.item.isOwner;

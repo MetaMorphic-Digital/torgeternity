@@ -1255,6 +1255,7 @@
       "reconnect": "Ankoppeln",
       "reconnectTooltip": "Abkopplungszustand entfernen",
       "refreshBestowHint": "Gespeicherte Gegenstände aus den Originalgegenständen neu laden",
+      "refreshHint": "Gegenstandsinformationen aus originalem Quellgegenstand wiederherstellen",
       "removeGunner": "Entferne bei dieser Waffe den Schützen",
       "removeOperator": "Entferne bei diesem Fahrzeug den Lenker",
       "return": "Zurück",
