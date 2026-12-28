@@ -3,8 +3,11 @@
 
 ## NEXT
 ### Improvements
-- The Inheritance tab of Items and the "Item to Bestow" of Active Effects can now be edited when on an Actor, and the change will update the Actor accordingly.
+- **Inheritance**
+  - The **Inheritance tab of Items and the "Item to Bestow" of Active Effects can now be edited when on an Actor, and the change will update the Actor accordingly.
   - Items with Inheritance items can now be dragged between Actors and the inherited Items will be added to the destination Actor correctly.
+- **Refresh Item**
+  - Provide a button on Items on an Actor to update the item to the latest version available in the world or compendium (whever the Item was originally dragged from).
 ### Bug Fixes
 - The `@Damage` modifier can once again allow a negative number of wounds and/or shock to allow healing to occur.
 

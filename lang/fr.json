@@ -1259,6 +1259,7 @@
       "reconnect": "Reconnection",
       "reconnectTooltip": "Supprime la condition Déconnecté",
       "refreshBestowHint": "Actualise les objets par rapport aux Objets originaux",
+      "refreshHint": "Refresh this item's details to match the original source Item",
       "removeGunner": "Supprime l'opérateur de cette arme",
       "removeOperator": "Supprime l'opérateur de ce véhicule",
       "return": "Retour",

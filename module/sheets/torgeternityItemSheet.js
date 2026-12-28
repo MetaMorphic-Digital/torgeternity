@@ -29,6 +29,7 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
       toggleTraitEdit: TorgeternityItemSheet.#onToggleTraitEdit,
       resetPoss: TorgeternityItemSheet.#onResetPoss,
       showImage: TorgeternityItemSheet.#onShowImage,
+      refresh: TorgeternityItemSheet.#onRefresh,
       refreshBestow: TorgeternityItemSheet.#onRefreshBestow,
     },
   }
@@ -342,6 +343,25 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     this.item.update({ 'system.itemsToBestow': Array.from(bestowedItems) });
   }
 
+  static async #onRefresh(event, button) {
+    if (!this.isEditable || this.item.system.bestowedBy) return;
+    const uuid = button.dataset.uuid;
+    const itemdata = (await fromUuid(uuid, { strict: false }))?.toObject();
+    if (itemdata) {
+      // Certain fields should NOT be part of the update.
+      delete itemdata._stats;
+      delete itemdata._id;
+      delete itemdata.folder;
+      delete itemdata.ownership;
+      delete itemdata.sort;
+      delete itemdata.system.bestowedBy;
+      delete itemdata.system.quantity;
+      delete itemdata.system.attuned;
+      delete itemdata.system.equipped;
+      this.item.update(itemdata)
+    }
+  }
+
   static async #onRefreshBestow(event, button) {
     if (!this.isEditable) return;
 
@@ -438,6 +458,9 @@ export default class TorgeternityItemSheet extends foundry.applications.api.Hand
     context.typeLabel = _loc(CONFIG.Item.typeLabels[context.document.type]);
     const best = context.item.system.bestowedBy
     context.bestowingItem = best ? context.item.parent?.items.get(best) : null;
+    context.canRefresh =
+      context.refreshUuid = (this.isEditable && !this.item.system.bestowedBy) ?
+        (this.item._stats.compendiumSource ?? this.item._stats.duplicateSource) : null;
 
     if (context.item.system.enhancements) {
       for (const enhance of context.item.system.enhancements) {

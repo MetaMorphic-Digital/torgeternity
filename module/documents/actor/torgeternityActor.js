@@ -700,7 +700,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
         const bestowedIds = this.items.filter(item => item.system.bestowedBy === effect._id).map(item => item.id);
         const wasActive = !!bestowedIds?.length;
         const isActive = effect.active;
-        if (foundry.utils.hasProperty(change.system, "itemsToBestow")) {
+        if (foundry.utils.hasProperty(change.system, 'itemsToBestow')) {
           // The list of bestowed items has changed, so REMOVE all items previously bestowed
           // and ADD the items that are not on the effect.
           // (Editing the AE shouldn't happen in a regular game session, so don't worry that
@@ -726,7 +726,7 @@ export default class TorgeternityActor extends foundry.documents.Actor {
           const toBestow = Array.from(item.system.itemsToBestow);
           // IDs in oldItems don't match IDs in bestowed, so check for matching compendiumSource/duplicateSource
           const newSource = toBestow.map(it => it._stats.compendiumSource ?? it._stats.duplicateSource);
-          toDelete.push(...oldItems.filter(it => !newSource.includes(it._stats.compendiumSource ?? it._stats.duplicateSource)));
+          toDelete.push(...oldItems.filter(it => !newSource.includes(it._stats.compendiumSource ?? it._stats.duplicateSource)).map(it => it.id));
 
           // Update must use ID of the oldItems, not from bestowed
           const excludeIds = [];
