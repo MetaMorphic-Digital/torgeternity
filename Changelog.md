@@ -1,5 +1,14 @@
 # TORG Eternity Changelog
 
+Translations
+```
+"healing": "Healing",
+"noHealing": "Already fully healed"
+```
+## NEXT
+### Improvements
+- Using negative shock/wounds in `@Damage` enrichers will now generate a chat message indicating that healing has occurred, as well as the amount of healing for each affected Actor.
+  - A different workflow is used for healing, so that modifiers to damage such as dazing, painful, etc are completely ignored when healing is being applied.
 
 ## 14.9.0 - Refresh Items & Editable Inheritance
 ### Improvements

@@ -1,5 +1,5 @@
 import { TestDialog } from './test-dialog.js';
-import { torgDamage, torgDamageModifiers } from './torgchecks.js';
+import { torgDamage, torgDamageModifiers, torgHealing } from './torgchecks.js';
 
 function sanitizeNumbers(obj) {
   for (const [key, value] of Object.entries(obj))
@@ -505,7 +505,9 @@ async function _onClickInlineDamage(event) {
   const actors = getActors();
   if (!actors) return ui.notifications.info('torgeternity.notifications.noTokenNorActor', { localize: true });
 
-  let chatOutput = `<h2>${dataset.label ?? _loc('torgeternity.chatText.check.result.damage')}</h2> `;
+  const isHeal = (dataset.shock < 0 || dataset.wounds < 0);
+  let chatOutput = `<h2>${dataset.label ?? _loc(isHeal ?
+    'torgeternity.chatText.check.result.healing' : 'torgeternity.chatText.check.result.damage')}</h2> `;
   if (dataset.damage) {
     chatOutput += `<p> ${_loc('torgeternity.chatText.baseDamage')} ${dataset.damage}`;
     if (dataset.ap) {
@@ -523,10 +525,15 @@ async function _onClickInlineDamage(event) {
     const defenseTraits = actor.defenseTraits;
     const damage = dataset.damage ?
       torgDamage(dataset.damage, toughness, { attackTraits, defenseTraits }) :
-      torgDamageModifiers({
-        shocks: (dataset.shock && Number(dataset.shock)) ?? 0,
-        wounds: (dataset.wounds && Number(dataset.wounds)) ?? 0
-      }, { attackTraits, defenseTraits });
+      isHeal ?
+        torgHealing(actor, {
+          shocks: dataset.shock ?? 0,
+          wounds: dataset.wounds ?? 0
+        }) :
+        torgDamageModifiers({
+          shocks: dataset.shock ?? 0,
+          wounds: dataset.wounds ?? 0
+        }, { attackTraits, defenseTraits });
     const wasKO = actor.hasStatusEffect('unconscious');
     const applyResult = actor.applyDamages(damage.shocks, damage.wounds, { nonLethal: attackTraits?.includes('nonLethal') });
 

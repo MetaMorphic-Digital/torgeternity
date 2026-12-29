@@ -919,6 +919,25 @@ export function torgDamageModifiers(result, options) {
   return result;
 }
 
+export function torgHealing(actor, result, options = {}) {
+  // Clamp values to max amount that actor can be healed.
+  if (actor.system.shock.value + result.shocks < 0)
+    result.shocks = -actor.system.shock.value;
+  if (actor.system.wounds.value + result.wounds < 0)
+    result.wounds = -actor.system.wounds.value;
+
+  if (result.shocks || result.wounds) {
+    result.label = (result.wounds < 0) ? `${-result.wounds} ${_loc('torgeternity.stats.wounds')}` : '';
+    if (result.shocks < 0) {
+      if (result.label.length) result.label += ' + ';
+      result.label += `${-result.shocks} ${_loc('torgeternity.stats.shock')}`;
+    }
+  } else {
+    result.label = _loc('torgeternity.chatText.check.result.noHealing');
+  }
+  return result;
+}
+
 /**
  * Return the Torg value for a given number
  * This could probably be simplified by using the formula for the famous Torg algorhythm
