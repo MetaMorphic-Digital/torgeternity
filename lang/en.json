@@ -1589,6 +1589,7 @@
       "commonMacroOnlyByGM": "This Macro is only executionable by GMs!",
       "commonMacroNoChatMessageFound": "No chatmessage-card found. Abort computing.",
       "fatigueMacroDealtDamage": "Dealt damage to the following characters:",
+      "fatigueMacroDealtHealing": "Dealt healing to the following characters:",
       "fatigueMacroCharKO": " is therefore K.O.!",
       "fatigueMacroCharAlreadyKO": " is already K.O.!",
       "reviveMacroChatHeadline": "Shock recovery!",

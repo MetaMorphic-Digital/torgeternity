@@ -1599,6 +1599,7 @@
       "commonMacroOnlyByGM": "Cette macro ne peut être exécutée que par les maîtres du jeu !",
       "commonMacroNoChatMessageFound": "Aucun message de chat n'a pu être intercepté, la suite du traitement sera interrompue.",
       "fatigueMacroDealtDamage": "Les personnages suivants ont subi des points de Chocs:",
+      "fatigueMacroDealtHealing": "Dealt healing to the following characters:",
       "fatigueMacroCharKO": "assommé !",
       "fatigueMacroCharAlreadyKO": "est déjà KO !",
       "reviveMacroChatHeadline": "Récupération après avoir subi des points de Chocs !",

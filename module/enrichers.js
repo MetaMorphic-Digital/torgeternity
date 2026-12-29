@@ -515,7 +515,7 @@ async function _onClickInlineDamage(event) {
     }
     chatOutput += `</p>`;
   }
-  chatOutput += `<p> ${_loc('torgeternity.macros.fatigueMacroDealtDamage')}</p> <ul>`;
+  chatOutput += `<p> ${_loc(isHeal ? 'torgeternity.macros.fatigueMacroDealtHealing' : 'torgeternity.macros.fatigueMacroDealtDamage')}</p> <ul>`;
   for (const actor of actors) {
     let toughness = actor.system.defenses.toughness -
       (dataset.ignoreArmor ? actor.system.defenses.armor : (Math.min(dataset.ap ?? 0, actor.system.defenses.armor)));

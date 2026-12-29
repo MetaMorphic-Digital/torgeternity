@@ -3,7 +3,8 @@
 Translations
 ```
 "healing": "Healing",
-"noHealing": "Already fully healed"
+"noHealing": "Already fully healed",
+"fatigueMacroDealtHealing": "Dealt healing to the following characters:",
 ```
 ## NEXT
 ### Improvements

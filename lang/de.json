@@ -1595,6 +1595,7 @@
       "commonMacroOnlyByGM": "Dieses Makro kann nur von Spielleitern ausgeführt werden!",
       "commonMacroNoChatMessageFound": "Es konnte keine Chatnachricht abgefangen werden, die weitere Verarbeitung wird abgegbrochen.",
       "fatigueMacroDealtDamage": "Folgenden Charakteren wurden Schock zugefügt:",
+      "fatigueMacroDealtHealing": "Dealt healing to the following characters:",
       "fatigueMacroCharKO": " ist damit K.O.!",
       "fatigueMacroCharAlreadyKO": " ist bereits K.O.!",
       "reviveMacroChatHeadline": "Schock-Erholung!",

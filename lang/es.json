@@ -1595,6 +1595,7 @@
       "commonMacroOnlyByGM": "¡Esta macro sólo puede ejecutarla un DJ!",
       "commonMacroNoChatMessageFound": "No se ha encontrado ninguna tarjeta de chat, se cancela el procesamiento.",
       "fatigueMacroDealtDamage": "Los siguientes personajes han sufrido daño:",
+      "fatigueMacroDealtHealing": "Dealt healing to the following characters:",
       "fatigueMacroCharKO": " está por lo tanto noqueado",
       "fatigueMacroCharAlreadyKO": " ¡ya está noqueado!",
       "reviveMacroChatHeadline": "¡Shock recuperado!",
