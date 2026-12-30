@@ -71,6 +71,7 @@ export async function renderSkillChat(test, origChatMessage) {
   test.unskilledTest = (testActor.type === 'stormknight' &&
     test.testType !== 'custom' &&
     test.testType !== 'attribute' &&
+    test.testType !== 'defeat' &&
     test.testType !== 'activeDefense' &&
     test.testType !== 'activeDefenseUpdate' &&
     !testActor.getSkillData(test.skillName).adds);
@@ -85,6 +86,7 @@ export async function renderSkillChat(test, origChatMessage) {
       case 'custom':  // unknown attribute
         break;
       case 'attribute':
+      case 'defeat':
         attribute = test.skillName;
         break;
       case 'activeDefense':  // no attribute
@@ -670,7 +672,7 @@ export async function renderSkillChat(test, origChatMessage) {
         // Roll with no targets
         target.damageDescription = `${adjustedDamage} ${_loc('torgeternity.chatText.check.result.damage')}`;
       }
-    } else if (test.isDefeatTest) {
+    } else if (test.testType === 'defeat') {
       if (test.result === TestResult.STANDARD)
         test.defeatInjury = 'permanent'
       else if (test.result === TestResult.GOOD)

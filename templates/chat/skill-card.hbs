@@ -39,7 +39,7 @@
           &nbsp;{{localize 'torgeternity.dialogPrompts.drawDestiny'}}</a>
       </p>
     {{/if}}
-    {{#if isDefeatTest}}
+    {{#if (eq testType "defeat")}}
       <p class="skill-roll-defeat defeat-main">
         <a class="defeat" data-action="applyDefeat" data-result="{{result}}">{{{defeatMain}}}</a>
       </p>

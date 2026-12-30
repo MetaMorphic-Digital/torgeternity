@@ -279,14 +279,23 @@ export class TestDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     // Check actor to see if they want to modify any of the modifiers.
     // TODO - we need to check others fields too, at this point?  (so 'test.damage' shouldn't get set here)
     let changed = false;
+    const specificPrefix = `test.${context.test.testType}.`;
     for (const effect of myActor.allApplicableEffects())
       if (effect.active || (!effect.disabled && !effect.isTransferable && effect.system.activeIfTrait.has(context.test.skillName)))
         for (const change of effect.system.changes)
-          if (change.key.startsWith('test.') && change.key.endsWith('Modifier')) {
+          if (change.key.startsWith('test.')) {
             const key = change.key.slice(5);
-            if (foundry.utils.hasProperty(context.test, key)) {
+            if (change.key.endsWith('Modifier') && foundry.utils.hasProperty(context.test, key)) {
+              // test.<name>Modifier
               context.test[key] = applyNumericChange(context.test[key], change);
               changed = true;
+            } else if (change.key.startsWith(specificPrefix)) {
+              // something like `test.defeat.woundModifier`
+              const key = change.key.slice(specificPrefix.length);
+              if (foundry.utils.hasProperty(context.test, key)) {
+                context.test[key] = applyNumericChange(context.test[key], change);
+                changed = true;
+              }
             }
           }
     if (changed) {
@@ -603,11 +612,11 @@ export function TestDialogLabel(test, multiline) {
   let result;
 
   switch (test.testType) {
+    case 'defeat':
+      result = _loc('torgeternity.defeat.chatTitle', { attribute: _loc('torgeternity.attributes.' + test.skillName) });
+      break;
     case 'attribute':
-      if (test.isDefeatTest)
-        result = _loc('torgeternity.defeat.chatTitle', { attribute: _loc('torgeternity.attributes.' + test.skillName) });
-      else
-        result = `${_loc('torgeternity.attributes.' + test.skillName)} ${_loc('torgeternity.chatText.test')} `;
+      result = `${_loc('torgeternity.attributes.' + test.skillName)} ${_loc('torgeternity.chatText.test')} `;
       break;
     case 'skill':
       result = (test.customSkill ?

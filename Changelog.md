@@ -10,6 +10,9 @@ Translations
 ### Improvements
 - Using negative shock/wounds in `@Damage` enrichers will now generate a chat message indicating that healing has occurred, as well as the amount of healing for each affected Actor.
   - A different workflow is used for healing, so that modifiers to damage such as dazing, painful, etc are completely ignored when healing is being applied.
+- Separate out a "Defeat" test from other types of "attribute" tests.
+- Allow values in a test to be overridden by setting an AE on the actor of the form `test.<testtype>.<fieldname>`
+  - e.g. `test.defeat.woundModifier ADD 2` will reduce the wound penalty on a defeat test by 2
 
 ## 14.9.0 - Refresh Items & Editable Inheritance
 ### Improvements
