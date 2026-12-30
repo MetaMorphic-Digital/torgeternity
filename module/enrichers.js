@@ -464,9 +464,9 @@ function InlineDamageEnricher(match, options) {
         label += (` [${traits.join(',')}]`);
       }
     } else {
-      if (dataset.shock) label += `${dataset.shock} ${_loc('torgeternity.sheetLabels.shock')}`
+      if (dataset.shock) label += `${Math.abs(dataset.shock)} ${_loc('torgeternity.sheetLabels.shock')}`
       if (dataset.shock && dataset.wounds) label += ', ';
-      if (dataset.wounds) label += `${dataset.wounds} ${_loc('torgeternity.sheetLabels.wounds')}`
+      if (dataset.wounds) label += `${Math.abs(dataset.wounds)} ${_loc('torgeternity.sheetLabels.wounds')}`
     }
     return label;
   }
