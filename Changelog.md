@@ -14,6 +14,7 @@ Translations
 - Allow values in a test to be overridden by setting an AE on the actor of the form `test.<testType>.<fieldname>`
   - GM can use the "Test Inspector" to see the list of all fields available for a particular testType
   - e.g. `test.defeat.woundModifier ADD 2` will reduce the wound penalty on a defeat test by 2
+  - Multiple AE changes affecting a test are applied in order based on the priority of each change.
 
 ## 14.9.0 - Refresh Items & Editable Inheritance
 ### Improvements
