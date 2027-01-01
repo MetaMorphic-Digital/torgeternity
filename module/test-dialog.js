@@ -283,9 +283,9 @@ export class TestDialog extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const effect of myActor.allApplicableEffects())
       if (effect.active || (!effect.disabled && !effect.isTransferable && effect.system.activeIfTrait.has(context.test.skillName)))
         for (const change of effect.system.changes)
-          if (change.key.startsWith('test.')) {
+          if (change.key.startsWith('test.') && change.key.endsWith('Modifier')) {
             const key = change.key.slice(5);
-            if (change.key.endsWith('Modifier') && foundry.utils.hasProperty(context.test, key)) {
+            if (foundry.utils.hasProperty(context.test, key)) {
               // test.<name>Modifier
               changes.push({ ...change, key });
             } else if (change.key.startsWith(specificPrefix)) {

@@ -1,17 +1,12 @@
 # TORG Eternity Changelog
 
-Translations
-```
-"healing": "Healing",
-"noHealing": "Already fully healed",
-"fatigueMacroDealtHealing": "Dealt healing to the following characters:",
-```
 ## 14.10.0 - Better AEs for tests & Healing with `@Damage`
 ### Improvements
 - Using negative shock/wounds in `@Damage` enrichers will now generate a chat message indicating that healing has occurred, as well as the amount of healing for each affected Actor.
   - A different workflow is used for healing, so that modifiers to damage such as dazing, painful, etc are completely ignored when healing is being applied.
 - Separate out a "Defeat" test from other types of "attribute" tests.
-- Allow values in a test to be overridden by setting an AE on the actor of the form `test.<testType>.<fieldname>`
+- Allow values in a specific type of test to be overridden by setting an AE on the actor of the form `test.<testType>.<fieldname>Modifier`
+  - It only works for fields whose name ends with "Modifier"
   - GM can use the "Test Inspector" to see the list of all fields available for a particular testType
   - e.g. `test.defeat.woundModifier ADD 2` will reduce the wound penalty on a defeat test by 2
   - Multiple AE changes affecting a test are applied in order based on the priority of each change.
