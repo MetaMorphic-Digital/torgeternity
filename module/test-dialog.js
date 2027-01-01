@@ -278,18 +278,28 @@ export class TestDialog extends HandlebarsApplicationMixin(ApplicationV2) {
 
     // Check actor to see if they want to modify any of the modifiers.
     // TODO - we need to check others fields too, at this point?  (so 'test.damage' shouldn't get set here)
-    let changed = false;
+    let changes = [];
+    const specificPrefix = `test.${context.test.testType}.`;
     for (const effect of myActor.allApplicableEffects())
       if (effect.active || (!effect.disabled && !effect.isTransferable && effect.system.activeIfTrait.has(context.test.skillName)))
         for (const change of effect.system.changes)
           if (change.key.startsWith('test.') && change.key.endsWith('Modifier')) {
             const key = change.key.slice(5);
             if (foundry.utils.hasProperty(context.test, key)) {
-              context.test[key] = applyNumericChange(context.test[key], change);
-              changed = true;
+              // test.<name>Modifier
+              changes.push({ ...change, key });
+            } else if (change.key.startsWith(specificPrefix)) {
+              const key = change.key.slice(specificPrefix.length);
+              if (foundry.utils.hasProperty(context.test, key)) {
+                // e.g. `test.defeat.woundModifier`
+                changes.push({ ...change, key });
+              }
             }
           }
-    if (changed) {
+    if (changes.length) {
+      changes.sort((a, b) => (a.priority ?? (a.mode * 10)) - (b.priority ?? (b.mode * 10)));
+      changes.forEach(change => { context.test[change.key] = applyNumericChange(context.test[change.key], change) });
+
       // Validate range of modifiers
       const maxZero = ['woundModifier', 'stymiedModifier', 'darknessModifier', 'waitingModifier', 'targetsModifier', 'concentratingModifier',
         'movementModifier', 'multiModifier', 'targetsModifier', 'vulnerableModifier'];
@@ -603,11 +613,11 @@ export function TestDialogLabel(test, multiline) {
   let result;
 
   switch (test.testType) {
+    case 'defeat':
+      result = _loc('torgeternity.defeat.chatTitle', { attribute: _loc('torgeternity.attributes.' + test.skillName) });
+      break;
     case 'attribute':
-      if (test.isDefeatTest)
-        result = _loc('torgeternity.defeat.chatTitle', { attribute: _loc('torgeternity.attributes.' + test.skillName) });
-      else
-        result = `${_loc('torgeternity.attributes.' + test.skillName)} ${_loc('torgeternity.chatText.test')} `;
+      result = `${_loc('torgeternity.attributes.' + test.skillName)} ${_loc('torgeternity.chatText.test')} `;
       break;
     case 'skill':
       result = (test.customSkill ?

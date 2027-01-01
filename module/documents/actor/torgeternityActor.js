@@ -1396,12 +1396,11 @@ export default class TorgeternityActor extends foundry.documents.Actor {
    */
   async testDefeat(attribute, options = {}) {
     return TestDialog.wait({
-      testType: 'attribute',
+      testType: 'defeat',
       DNDescriptor: 'standard',
       actor: this,
       skillName: attribute,
       skillValue: this.system.attributes[attribute].value,
-      isDefeatTest: true,
     }, options);
   }
 
